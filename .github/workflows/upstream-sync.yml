@@ -1,0 +1,23 @@
+name: Sync fork from upstream
+
+# Keeps civictechdc/BillTrax's develop branch in sync with AgoraDMV/BillTrax.
+on:
+  schedule:
+    - cron: '43 7 * * *'   # daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync develop from AgoraDMV/BillTrax
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh repo sync ${{ github.repository }} --source AgoraDMV/BillTrax --branch develop
