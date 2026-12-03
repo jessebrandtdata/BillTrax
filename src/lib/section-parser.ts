@@ -2,8 +2,12 @@
  * Orchestrates section extraction for a bill version.
  *
  * Strategy:
- *   1. If XML is available, parse it with bill-tree.ts (structural, high-fidelity).
- *   2. Fall back to plain-text section detection (line-based heuristics).
+ *   1. If XML is available, take the sections from the DeltaTrack engine — the
+ *      same engine that computes XML diffs, whose items are joined to these rows
+ *      by exact body text.
+ *   2. If the engine fails, parse the XML with bill-tree.ts (an older TypeScript
+ *      port of DeltaTrack's parser; its sections will not line up with engine diffs).
+ *   3. Fall back to plain-text section detection (line-based heuristics).
  *
  * The returned BillSection[] is ready to be written to bill_sections.
  */
@@ -11,6 +15,7 @@
 import { parseBillXml, normalizeBodyText, type BillSection } from "./bill-tree"
 export type { BillSection } from "./bill-tree"
 import { query, execute } from "./db"
+import { extractSectionsWithDeltaTrack } from "./python-diff"
 
 interface VersionRow {
   id: string
@@ -27,6 +32,12 @@ export async function extractSectionsForVersion(versionId: string): Promise<Bill
   if (!row) throw new Error(`Version not found: ${versionId}`)
 
   if (row.xml?.trim()) {
+    try {
+      const sections = await extractSectionsWithDeltaTrack(row.xml)
+      if (sections.length > 0) return sections
+    } catch (e) {
+      console.warn(`DeltaTrack section extraction failed for version ${versionId}; using the TypeScript parser: ${e}`)
+    }
     try {
       const sections = parseBillXml(row.xml)
       if (sections.length > 0) return sections

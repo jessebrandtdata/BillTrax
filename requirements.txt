@@ -1,0 +1,4 @@
+# Python packages for scripts/diff_service.py (the DeltaTrack diff engine).
+# DeltaTrack is pinned to one commit of civictechdc/DeltaTrack develop; to update it,
+# replace the commit hash in the URL below.
+deltatrack @ https://github.com/civictechdc/DeltaTrack/archive/c518d97999ee9c998d008112410d5d87572b0f77.tar.gz

@@ -2,30 +2,44 @@
 """
 DeltaTrack diff service — stdin/stdout bridge for BillTrax Node.js pipeline.
 
-Input  (stdin):  JSON {"from_xml": "...", "to_xml": "..."}
-Output (stdout): JSON array of diff items compatible with BillTrax section_diff_items schema
+Two modes, chosen by the input JSON on stdin:
+
+  {"from_xml": "...", "to_xml": "..."}
+      -> JSON array of diff items compatible with BillTrax section_diff_items schema
+  {"mode": "sections", "xml": "..."}
+      -> JSON array of the version's sections (BillSection shape), the rows BillTrax
+         stores in bill_sections. Diff items are joined to those rows by exact body
+         text, so both must come from this same engine.
+
+Nodes with no body text (a section whose text all sits in its subsections) are left
+out of both outputs: they carry nothing to show.
 
 Called by src/lib/python-diff.ts as a child process. Never runs in the browser.
+Needs the deltatrack package installed: pip install -r requirements.txt
 """
 
 import difflib
 import json
-import os
 import sys
 import tempfile
 from pathlib import Path
 
-# Add DeltaTrack to path
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "submodules", "DeltaTrack"))
-
-from bill_tree import normalize_bill
-from diff_bill import (
-    BillDiff,
-    NodeDiff,
-    compute_financial_change,
-    diff_bills,
-    financial_change_to_dict,
-)
+try:
+    from deltatrack.bill_tree import normalize_bill
+    from deltatrack.diff_bill import (
+        BillDiff,
+        NodeDiff,
+        compute_financial_change,
+        diff_bills,
+        financial_change_to_dict,
+    )
+except ModuleNotFoundError as e:
+    sys.stderr.write(
+        f"diff_service error: {e}. Install the DeltaTrack engine with "
+        f"`pip install -r requirements.txt` into the Python that runs this script "
+        f"({sys.executable}), or point DELTATRACK_PYTHON at one that has it.\n"
+    )
+    sys.exit(1)
 
 # Skip word-seg precompute for bodies larger than this — falls back to client-side
 BODY_CAP = 30_000
@@ -131,13 +145,35 @@ def run(from_xml: str, to_xml: str) -> list[dict]:
     old_tree = parse_xml_string(from_xml)
     new_tree = parse_xml_string(to_xml)
     diff: BillDiff = diff_bills(old_tree, new_tree)
-    return [build_item(c) for c in diff.changes]
+    return [build_item(c) for c in diff.changes if c.old_text or c.new_text]
+
+
+def sections(xml: str) -> list[dict]:
+    """The version's nodes that carry body text, in document order."""
+    tree = parse_xml_string(xml)
+    return [
+        {
+            "matchPath": list(node.match_path),
+            "displayPath": list(node.display_path),
+            "tag": node.tag,
+            "elementId": node.element_id,
+            "heading": node.header_text,
+            "body": node.body_text,
+            "sectionNumber": node.section_number,
+            "divisionLabel": node.division_label,
+        }
+        for node in tree.nodes
+        if node.body_text
+    ]
 
 
 def main() -> None:
     try:
         data = json.loads(sys.stdin.buffer.read())
-        result = run(data["from_xml"], data["to_xml"])
+        if data.get("mode") == "sections":
+            result = sections(data["xml"])
+        else:
+            result = run(data["from_xml"], data["to_xml"])
         sys.stdout.write(json.dumps(result, ensure_ascii=False))
     except Exception as e:
         sys.stderr.write(f"diff_service error: {e}\n")
