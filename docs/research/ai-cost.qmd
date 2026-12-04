@@ -139,7 +139,7 @@ None of the calls asks for extended thinking. Sonnet 5.5 and Haiku 5.5 think by 
 
 ### Section sizes and diff sizes
 
-Classification and diff-summary inputs depend on how a bill splits into sections, which only the local database has. These come from the three bills in the local copy (`data/local-versions.csv`, `data/local-diffs.csv`):
+Classification and diff-summary inputs depend on how a bill splits into sections, which only the local database has. These come from the three bills in the local copy (`data/local-versions.csv`, `data/local-diffs.csv`), with sections as the DeltaTrack engine stores them once the DeltaTrack package change (fork PR #4) is in:
 
 ```{python}
 local_v = pd.read_csv(DATA / "local-versions.csv")
