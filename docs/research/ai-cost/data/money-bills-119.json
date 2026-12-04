@@ -1,0 +1,6019 @@
+[
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "114",
+  "kind": null,
+  "title": "Responsible Path to Full Obamacare Repeal Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "23",
+  "kind": null,
+  "title": "Illegitimate Court Counteraction Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "115",
+  "kind": null,
+  "title": "No Free Rent for Freeloaders Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "76",
+  "kind": "other_money",
+  "title": "Fund and Complete the Border Wall Act",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 13657
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "185",
+  "kind": null,
+  "title": "Epstein Files Transparency Act II",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "199",
+  "kind": null,
+  "title": "Implementing DOGE Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hres",
+  "billNumber": "19",
+  "kind": "regular_appropriations",
+  "title": "Providing the sense of the House of Representatives that the House should not adjourn until the annual appropriation bills within the jurisdiction of all the subcommittees of the Committee on Appropriations for the current fiscal year are enacted into law.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1220
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "374",
+  "kind": null,
+  "title": "DIRECT Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1029",
+  "kind": null,
+  "title": "To abolish the United States Agency for International Development.",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1052",
+  "kind": null,
+  "title": "UNPLUG EVs Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1123",
+  "kind": null,
+  "title": "To abolish the United States Agency for International Development, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1211",
+  "kind": null,
+  "title": "No Propaganda Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1370",
+  "kind": null,
+  "title": "USA FIRST Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1485",
+  "kind": null,
+  "title": "Alien Removal Not Resort Stays Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1654",
+  "kind": null,
+  "title": "CUTS Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1668",
+  "kind": null,
+  "title": "End FEMA Benefits for Illegal Immigrants Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1834",
+  "kind": null,
+  "title": "To advance policy priorities that will break the gridlock.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1932",
+  "kind": null,
+  "title": "Pay Our Troops Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1916",
+  "kind": null,
+  "title": "Pay Our Border Patrol and Customs Agents Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1974",
+  "kind": "continuing_resolution",
+  "title": "Further Additional Continuing Appropriations and Other Extensions Act, 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 18556
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2016",
+  "kind": null,
+  "title": "Feed Our Families Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1968",
+  "kind": "continuing_resolution",
+  "title": "Full-Year Continuing Appropriations and Extensions Act, 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 5,
+  "latestType": "Public Law",
+  "latestChars": 111310
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2017",
+  "kind": null,
+  "title": "Pay Our Military Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2083",
+  "kind": null,
+  "title": "Veterans First Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2050",
+  "kind": null,
+  "title": "Homeland Heroes Pay Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2266",
+  "kind": null,
+  "title": "RETIREES FIRST Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2432",
+  "kind": "other_money",
+  "title": "Southwestern Power Administration Fund Establishment Act",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 5341
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2401",
+  "kind": null,
+  "title": "Urban Waters Federal Partnership Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2631",
+  "kind": null,
+  "title": "Protecting Gold Star Spouses Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3001",
+  "kind": null,
+  "title": "To advance commonsense priorities.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3119",
+  "kind": null,
+  "title": "ReConnecting Rural America Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3785",
+  "kind": "other_money",
+  "title": "Forgotten Funds Act",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1044
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3838",
+  "kind": "ndaa",
+  "title": "Streamlining Procurement for Effective Execution and Delivery and National Defense Authorization Act for Fiscal Year 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 3,
+  "latestType": "Engrossed in House",
+  "latestChars": 1986810
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3873",
+  "kind": null,
+  "title": "KO Cancer Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4",
+  "kind": "rescission",
+  "title": "Rescissions Act of 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 7,
+  "latestType": "Public Law",
+  "latestChars": 8371
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3906",
+  "kind": null,
+  "title": "Medical Research for Our Troops Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4001",
+  "kind": "other_money",
+  "title": "Prohibition on Funding to CECOT Act",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 3293
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3944",
+  "kind": "regular_appropriations",
+  "title": "Military Construction and Veterans Affairs, Agriculture, and Legislative Branch Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 5,
+  "latestType": "Engrossed Amendment Senate",
+  "latestChars": 322656
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4016",
+  "kind": "regular_appropriations",
+  "title": "Department of Defense Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 3,
+  "latestType": "Placed on Calendar Senate",
+  "latestChars": 198404
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4024",
+  "kind": null,
+  "title": "Filling Public Safety Vacancies Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4121",
+  "kind": "regular_appropriations",
+  "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 163793
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4213",
+  "kind": "regular_appropriations",
+  "title": "Department of Homeland Security Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 111542
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4249",
+  "kind": "regular_appropriations",
+  "title": "Legislative Branch Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 60357
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4552",
+  "kind": "regular_appropriations",
+  "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 257199
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4553",
+  "kind": "regular_appropriations",
+  "title": "Energy and Water Development and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 3,
+  "latestType": "Placed on Calendar Senate",
+  "latestChars": 88867
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4714",
+  "kind": null,
+  "title": "End Polluter Welfare Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4749",
+  "kind": "supplemental",
+  "title": "Texas Flood Emergency Supplemental Appropriations Act of 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 2842
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4685",
+  "kind": null,
+  "title": "ICBM Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4754",
+  "kind": "regular_appropriations",
+  "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 252097
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4779",
+  "kind": "regular_appropriations",
+  "title": "National Security, Department of State, and Related Programs Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 284077
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5026",
+  "kind": null,
+  "title": "ALCATRAZ Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5130",
+  "kind": null,
+  "title": "Prevent Government Shutdowns Act of 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5126",
+  "kind": null,
+  "title": "HIV Prevention Now Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5166",
+  "kind": "regular_appropriations",
+  "title": "Financial Services and General Government Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 248080
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5260",
+  "kind": null,
+  "title": "Pay Our Border Patrol and Customs Agents Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5304",
+  "kind": "regular_appropriations",
+  "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 242321
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5307",
+  "kind": null,
+  "title": "Learn and Serve America Reinvestment Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5342",
+  "kind": "regular_appropriations",
+  "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 185271
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5371",
+  "kind": "continuing_resolution",
+  "title": "Continuing Appropriations, Agriculture, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 6,
+  "latestType": "Public Law",
+  "latestChars": 489080
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5401",
+  "kind": null,
+  "title": "Pay Our Troops Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5398",
+  "kind": null,
+  "title": "Pay Our Homeland Defenders Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5405",
+  "kind": null,
+  "title": "Government Shutdown Prevention Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5450",
+  "kind": "continuing_resolution",
+  "title": "Continuing Appropriations and Extensions and Other Matters Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 73565
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5542",
+  "kind": null,
+  "title": "End Government Shutdowns Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5552",
+  "kind": null,
+  "title": "Eliminate Shutdowns Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5568",
+  "kind": "other_money",
+  "title": "Funding Small Businesses During Shutdown Act",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1856
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5654",
+  "kind": "regular_appropriations",
+  "title": "To provide for interim appropriations for the District of Columbia courts and related agencies with respect to any fiscal year for which appropriations are not otherwise provided for such courts and agencies.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 3141
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5667",
+  "kind": "regular_appropriations",
+  "title": "To provide for continued operation of the Federal Aviation Administration in the event of a lapse in appropriations.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 956
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5660",
+  "kind": null,
+  "title": "Pay Our Military Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5619",
+  "kind": null,
+  "title": "Federal Firefighter Paycheck Protection Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5666",
+  "kind": "other_money",
+  "title": "To provide for continued operation of the Coast Guard in the event of a lapse in appropriation.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 870
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5657",
+  "kind": null,
+  "title": "Fair Pay for Federal Contractors Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5648",
+  "kind": null,
+  "title": "Disaster Relief Continuity Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5680",
+  "kind": null,
+  "title": "Pay Our Public Shipyard Workers Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5687",
+  "kind": null,
+  "title": "Keep the Heat On Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5719",
+  "kind": "regular_appropriations",
+  "title": "To provide for interim appropriations for the National Capital Planning Commission and the Commission of Fine Arts with respect to any fiscal year for which appropriations are not otherwise provided for the commissions.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 2303
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5731",
+  "kind": null,
+  "title": "School Food Modernization Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5742",
+  "kind": null,
+  "title": "BOPEN Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5756",
+  "kind": null,
+  "title": "HEATS Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5757",
+  "kind": null,
+  "title": "Tribal Housing Continuity Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5802",
+  "kind": null,
+  "title": "MAGA Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5801",
+  "kind": null,
+  "title": "Shutdown Fairness Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5822",
+  "kind": "other_money",
+  "title": "Keep SNAP Funded Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1739
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5827",
+  "kind": null,
+  "title": "To advance bipartisan, common sense solutions.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5851",
+  "kind": null,
+  "title": "Keep America Flying Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5860",
+  "kind": null,
+  "title": "SNAP BACK Act.",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5836",
+  "kind": null,
+  "title": "Keep WIC Working Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5849",
+  "kind": null,
+  "title": "USCP Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5870",
+  "kind": null,
+  "title": "Prevent Government Shutdowns Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5893",
+  "kind": null,
+  "title": "GUARD Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5924",
+  "kind": null,
+  "title": "Pay Our Capitol Police Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5950",
+  "kind": "other_money",
+  "title": "Keep SNAP and WIC Funded Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 4819
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5974",
+  "kind": null,
+  "title": "Bureau of Prisons Pay Protection Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5937",
+  "kind": null,
+  "title": "MAMDANI Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6039",
+  "kind": null,
+  "title": "Commonsense Legislating Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6044",
+  "kind": null,
+  "title": "Pay Our Patriots Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6050",
+  "kind": null,
+  "title": "HEALTH Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6202",
+  "kind": null,
+  "title": "Brand USA Restoration Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6271",
+  "kind": null,
+  "title": "Food Bank Emergency Support Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6337",
+  "kind": null,
+  "title": "ROAD to Housing Act of 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6637",
+  "kind": null,
+  "title": "To advance bipartisan priorities.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6636",
+  "kind": null,
+  "title": "To advance sensible priorities.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6632",
+  "kind": null,
+  "title": "El Paso Air Traffic Control Tower Modernization Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6771",
+  "kind": null,
+  "title": "Housing Crisis Response Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6932",
+  "kind": null,
+  "title": "IDEAL Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6938",
+  "kind": "regular_appropriations",
+  "title": "Commerce, Justice, Science; Energy and Water Development; and Interior and Environment Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 5,
+  "latestType": "Public Law",
+  "latestChars": 526520
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7006",
+  "kind": "regular_appropriations",
+  "title": "Financial Services and General Government and National Security, Department of State, and Related Programs Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 2,
+  "latestType": "Engrossed in House",
+  "latestChars": 572859
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7007",
+  "kind": null,
+  "title": "Governing for the People Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7137",
+  "kind": null,
+  "title": "Shutdown Fairness Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7148",
+  "kind": "omnibus",
+  "title": "Consolidated Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 6,
+  "latestType": "Public Law",
+  "latestChars": 1733741
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7163",
+  "kind": null,
+  "title": "PUBLIC SAFETY Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7147",
+  "kind": "continuing_resolution",
+  "title": "Homeland Security and Further Additional Continuing Appropriations Act, 2026.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 7,
+  "latestType": "Public Law",
+  "latestChars": 116085
+ },
+ {
+  "congress": 119,
+  "billType": "hjres",
+  "billNumber": "143",
+  "kind": null,
+  "title": "Resolution Act.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7315",
+  "kind": null,
+  "title": "Advancing Policy Priorities Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7314",
+  "kind": null,
+  "title": "Advancing Commonsense Policies Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7322",
+  "kind": null,
+  "title": "True Shutdown Fairness Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7481",
+  "kind": "regular_appropriations",
+  "title": "Department of Homeland Security Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 96453
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7617",
+  "kind": "regular_appropriations",
+  "title": "To provide funding for administrative expenses of the Department of Homeland Security during any lapse in appropriations during fiscal year 2026, to require that the Department be responsive to congressional offices during such a lapse in appropriations, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1885
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7744",
+  "kind": "regular_appropriations",
+  "title": "Department of Homeland Security Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 3,
+  "latestType": "Referred in Senate",
+  "latestChars": 123632
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7774",
+  "kind": null,
+  "title": "FERRIES Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8029",
+  "kind": null,
+  "title": "Pay Our Homeland Defenders Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8173",
+  "kind": null,
+  "title": "Reforming ICE and Protecting America Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8171",
+  "kind": null,
+  "title": "FAST Housing Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8206",
+  "kind": "continuing_resolution",
+  "title": "Homeland Security and Further Additional Continuing Appropriations Act, 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 141487
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8291",
+  "kind": null,
+  "title": "Reforming Disaster Recovery Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8368",
+  "kind": "other_money",
+  "title": "To appropriate funds for the Federal Emergency Management Agency's Disaster Relief Fund, and for other purposes.",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 1995
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8469",
+  "kind": "regular_appropriations",
+  "title": "Making appropriations for military construction, the Department of Veterans Affairs, and related agencies for the fiscal year ending September 30, 2027, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 3,
+  "latestType": "Placed on Calendar Senate",
+  "latestChars": 113742
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8495",
+  "kind": "regular_appropriations",
+  "title": "Financial Services and General Government Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 242409
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8595",
+  "kind": "regular_appropriations",
+  "title": "Making appropriations for national security, Department of State, and related programs for the fiscal year ending September 30, 2027, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 2,
+  "latestType": "Engrossed in House",
+  "latestChars": 330728
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8646",
+  "kind": "regular_appropriations",
+  "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agency Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 2,
+  "latestType": "Engrossed in House",
+  "latestChars": 174425
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8800",
+  "kind": "ndaa",
+  "title": "National Defense Authorization Act for Fiscal Year 2027",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 3,
+  "latestType": "Engrossed in House",
+  "latestChars": 2861947
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8845",
+  "kind": "regular_appropriations",
+  "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 182928
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8902",
+  "kind": null,
+  "title": "WATCH Personnel Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9010",
+  "kind": "regular_appropriations",
+  "title": "Making appropriations for the Legislative Branch for the fiscal year ending September 30, 2027, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 45337
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9022",
+  "kind": "regular_appropriations",
+  "title": "Energy and Water Development and Related Agencies Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 82228
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9094",
+  "kind": null,
+  "title": "Florida Freeze Disaster Assistance Act of 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9170",
+  "kind": "regular_appropriations",
+  "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 285165
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9171",
+  "kind": "regular_appropriations",
+  "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 239797
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9260",
+  "kind": "regular_appropriations",
+  "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 257497
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9310",
+  "kind": "regular_appropriations",
+  "title": "Department of Homeland Security Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 135001
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9313",
+  "kind": null,
+  "title": "Water Access Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9358",
+  "kind": null,
+  "title": "Improving the Lives of the American People Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9495",
+  "kind": "regular_appropriations",
+  "title": "Department of Defense Appropriations Act, 2027",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported in House",
+  "latestChars": 190192
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9586",
+  "kind": null,
+  "title": "Delivering Priority Legislation Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9736",
+  "kind": null,
+  "title": "Stop CHEATERS Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9770",
+  "kind": "continuing_resolution",
+  "title": "Continuing Appropriations Act, 2027",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 2,
+  "latestType": "Engrossed in House",
+  "latestChars": 17444
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9821",
+  "kind": null,
+  "title": "Shared Values Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9824",
+  "kind": null,
+  "title": "Daycare Not Detentions Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10062",
+  "kind": null,
+  "title": "Promoting National Service and Reducing Unemployment Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10106",
+  "kind": null,
+  "title": "VISITOR Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10498",
+  "kind": null,
+  "title": "Illegal War Refund Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10587",
+  "kind": null,
+  "title": "American Homes First Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10697",
+  "kind": null,
+  "title": "No Troops in Our Streets Act of 2026",
+  "sources": [
+   "appropriations",
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10780",
+  "kind": "other_money",
+  "title": "Congressional Budget Reform Act",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in House",
+  "latestChars": 48427
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10803",
+  "kind": null,
+  "title": "Reimagining Safety Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "360",
+  "kind": "other_money",
+  "title": "A bill to provide for across-the-board rescissions of nonsecurity discretionary spending.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 3470
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "499",
+  "kind": null,
+  "title": "Government Shutdown Prevention Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "802",
+  "kind": null,
+  "title": "Pay Our Coast Guard Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2067",
+  "kind": "rescission",
+  "title": "Rescissions Act of 2025",
+  "sources": [
+   "appropriations",
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 7129
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2187",
+  "kind": null,
+  "title": "Pay Down the Debt Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2257",
+  "kind": "regular_appropriations",
+  "title": "Legislative Branch Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 40742
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2256",
+  "kind": "regular_appropriations",
+  "title": "Agriculture, Rural Development, Food and Drug Administration, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 163345
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2354",
+  "kind": "regular_appropriations",
+  "title": "Commerce, Justice, Science, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 172852
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2431",
+  "kind": "regular_appropriations",
+  "title": "Department of the Interior, Environment, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 252261
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2465",
+  "kind": "regular_appropriations",
+  "title": "Transportation, Housing and Urban Development, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 337332
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2572",
+  "kind": "regular_appropriations",
+  "title": "Department of Defense Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 160617
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2587",
+  "kind": "regular_appropriations",
+  "title": "Departments of Labor, Health and Human Services, and Education, and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 263674
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3002",
+  "kind": null,
+  "title": "Pay Our Military Act of 2025",
+  "sources": [
+   "appropriations",
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3001",
+  "kind": null,
+  "title": "Shutdown Fairness Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3024",
+  "kind": "other_money",
+  "title": "Keep SNAP Funded Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 1690
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3025",
+  "kind": "other_money",
+  "title": "Fund Farm Programs Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 1682
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3043",
+  "kind": null,
+  "title": "Military and Federal Employee Protection Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3066",
+  "kind": null,
+  "title": "Pay the People Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3060",
+  "kind": null,
+  "title": "Paychecks for Patriots Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3073",
+  "kind": null,
+  "title": "Pay Our Capitol Police Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3071",
+  "kind": "other_money",
+  "title": "Keep SNAP and WIC Funded Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 3930
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3079",
+  "kind": null,
+  "title": "Armed Forces Pay Act of 2025",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3094",
+  "kind": null,
+  "title": "Pay Our Capitol Police Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3147",
+  "kind": "other_money",
+  "title": "Keep Head Start Funded Act of 2025",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 2546
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "517",
+  "kind": "other_money",
+  "title": "A resolution expressing opposition to congressional spending on earmarks.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 2905
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3290",
+  "kind": "regular_appropriations",
+  "title": "Financial Services and General Government Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 225722
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3293",
+  "kind": "regular_appropriations",
+  "title": "Energy and Water Development and Related Agencies Appropriations Act, 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 100543
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4073",
+  "kind": null,
+  "title": "Transportation Security Administration Pay Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4075",
+  "kind": null,
+  "title": "Pay FEMA Personnel Act of 2026",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4074",
+  "kind": "other_money",
+  "title": "Fund CISA Personnel Act of 2026",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 3268
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4494",
+  "kind": null,
+  "title": "American Cures Act",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "921",
+  "kind": null,
+  "title": "A resolution expressing the sense of the Senate that the advertisements promoting President Donald Trump that aired in September 2026, which included the direct language \"paid for by the U.S. Government,\" should not be paid for by the United States Government.",
+  "sources": [
+   "appropriations"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5670",
+  "kind": "other_money",
+  "title": "A bill to ensure the prudent obligation of budget authority, and for other purposes.",
+  "sources": [
+   "appropriations"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 2826
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "142",
+  "kind": null,
+  "title": "Regulations from the Executive in Need of Scrutiny Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "143",
+  "kind": null,
+  "title": "Unauthorized Spending Accountability Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "113",
+  "kind": null,
+  "title": "Budget Process Enhancement Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "222",
+  "kind": null,
+  "title": "Sustainable Budget Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1",
+  "kind": "reconciliation",
+  "title": "An act to provide for reconciliation pursuant to title II of H. Con. Res. 14.",
+  "sources": [
+   "budget"
+  ],
+  "versions": 6,
+  "latestType": "Public Law",
+  "latestChars": 903049
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "426",
+  "kind": null,
+  "title": "Housing Survivors of Major Disasters Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "580",
+  "kind": null,
+  "title": "Unfunded Mandates Accountability and Transparency Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "601",
+  "kind": null,
+  "title": "Estate Tax Rate Reduction Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "724",
+  "kind": null,
+  "title": "CBO Show Your Work Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "751",
+  "kind": null,
+  "title": "HEALTH Panel Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "829",
+  "kind": null,
+  "title": "Fighting Budget Waste Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "869",
+  "kind": null,
+  "title": "Keep Our PACT Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "922",
+  "kind": null,
+  "title": "Period PROUD (Providing Resources for Our Underserved and Disadvantaged) Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "991",
+  "kind": null,
+  "title": "Cost Estimates Improvement Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1092",
+  "kind": null,
+  "title": "Responsible Budgeting Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hconres",
+  "billNumber": "10",
+  "kind": null,
+  "title": "Emergency Border Control Resolution",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1180",
+  "kind": null,
+  "title": "To repeal the Impoundment Control Act of 1974.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1278",
+  "kind": null,
+  "title": "Coin Metal Modification Authorization and Cost Savings Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1315",
+  "kind": null,
+  "title": "Gold King Mine Spill Compensation Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1388",
+  "kind": null,
+  "title": "Fair-Value Accounting and Budget Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hconres",
+  "billNumber": "14",
+  "kind": null,
+  "title": "Establishing the congressional budget for the United States Government for fiscal year 2025 and setting forth the appropriate budgetary levels for fiscal years 2026 through 2034.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1763",
+  "kind": null,
+  "title": "For the relief of Diego Montoya Bedoya.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1768",
+  "kind": null,
+  "title": "Lower Costs for Everyday Americans Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1771",
+  "kind": null,
+  "title": "Improper Payments Transparency Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1820",
+  "kind": null,
+  "title": "FLASH Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "1979",
+  "kind": null,
+  "title": "Legislative Line Item Veto Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2155",
+  "kind": null,
+  "title": "Saving Privacy Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2185",
+  "kind": null,
+  "title": "Mink VIRUS Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2524",
+  "kind": null,
+  "title": "REPEAL CBO Requirements Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2628",
+  "kind": null,
+  "title": "American Innovation Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2666",
+  "kind": null,
+  "title": "CBO Scoring Accountability Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2753",
+  "kind": null,
+  "title": "Hands Off Medicaid and SNAP Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2913",
+  "kind": null,
+  "title": "Ukraine Support Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3310",
+  "kind": null,
+  "title": "Venezuela TPS Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3289",
+  "kind": null,
+  "title": "Fiscal Commission Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3454",
+  "kind": null,
+  "title": "Protecting Our Constitution and Communities Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3508",
+  "kind": null,
+  "title": "End Diaper Need Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3543",
+  "kind": null,
+  "title": "College for All Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3644",
+  "kind": null,
+  "title": "Menstrual Equity For All Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3666",
+  "kind": null,
+  "title": "To For the relief of Luana S. Cordeiro.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3684",
+  "kind": null,
+  "title": "Save America’s Rural Hospitals Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3787",
+  "kind": null,
+  "title": "Emergency Spending Accountability Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hres",
+  "billNumber": "492",
+  "kind": null,
+  "title": "Directing the Clerk of the House of Representatives to make a correction in the engrossment of H.R. 1.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3912",
+  "kind": null,
+  "title": "Stop the Baseline Bloat Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "3908",
+  "kind": null,
+  "title": "National Emergencies Reform Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4178",
+  "kind": null,
+  "title": "Enforce the Caps Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4238",
+  "kind": null,
+  "title": "DLARA",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4229",
+  "kind": null,
+  "title": "To amend the Impoundment Control Act of 1974 to require prior approval from Congress before the Comptroller General may pursue a civil action under such Act, and for other purposes.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4357",
+  "kind": null,
+  "title": "Border Water Quality Restoration and Protection Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4439",
+  "kind": null,
+  "title": "Unemployment Insurance Modernization and Recession Readiness Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4464",
+  "kind": null,
+  "title": "Preventive Health Savings Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4634",
+  "kind": null,
+  "title": "Debt Ceiling Reform Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4793",
+  "kind": null,
+  "title": "SOS Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4862",
+  "kind": null,
+  "title": "LOAN Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hres",
+  "billNumber": "631",
+  "kind": null,
+  "title": "Recognizing the national debt as a threat to national security.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "4885",
+  "kind": null,
+  "title": "The original legislation awarding a historic Congressional Gold Medal, collectively, to Africans and their descendants enslaved within our country from August 20, 1619, to December 6, 1865",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5220",
+  "kind": null,
+  "title": "Congressional Power of the Purse Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5245",
+  "kind": null,
+  "title": "To provide for the management authorities of the Department of State.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5328",
+  "kind": null,
+  "title": "Indian Programs Advance Appropriations Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5356",
+  "kind": null,
+  "title": "National Infrastructure Bank Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5438",
+  "kind": null,
+  "title": "Incentivize Savings Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5554",
+  "kind": null,
+  "title": "Stand Strong for Medicare Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5613",
+  "kind": null,
+  "title": "It’s About Time Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5689",
+  "kind": null,
+  "title": "Shutdown Guidance for Financial Institutions Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5805",
+  "kind": null,
+  "title": "Federal Government Advertising Equity Accountability Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5914",
+  "kind": null,
+  "title": "Historic Preservation Enhancement Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "5965",
+  "kind": null,
+  "title": "Student Veteran Work Study Modernization Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6101",
+  "kind": null,
+  "title": "CBO Oversight Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6140",
+  "kind": null,
+  "title": "Congressional Budget Office Scheduling Reform Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6470",
+  "kind": null,
+  "title": "Increasing Baseline Updates Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6569",
+  "kind": null,
+  "title": "Executive Action Cost Transparency Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6861",
+  "kind": null,
+  "title": "Consolidating Veteran Employment Services for Improved Performance Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hres",
+  "billNumber": "981",
+  "kind": null,
+  "title": "Expressing the sense of the House of Representatives that the United States should reduce and maintain the Federal unified budget deficit at or below 3 percent of gross domestic product.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "6971",
+  "kind": null,
+  "title": "___ Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hres",
+  "billNumber": "1006",
+  "kind": null,
+  "title": "Removing the Director of the Congressional Budget Office.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7113",
+  "kind": null,
+  "title": "To redesignate the Congressional Budget Office as the \"China Budget Office\".",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7206",
+  "kind": null,
+  "title": "Farm and Family Relief Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7295",
+  "kind": null,
+  "title": "Comprehensive Congressional Budget Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7352",
+  "kind": null,
+  "title": "PASTEUR Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7459",
+  "kind": null,
+  "title": "Coastal Trust Fund Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7808",
+  "kind": null,
+  "title": "Debt-to-GDP Transparency and Stabilization Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7836",
+  "kind": null,
+  "title": "Real Courts, Rule of Law Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8045",
+  "kind": null,
+  "title": "Student Loan Interest Elimination Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8096",
+  "kind": null,
+  "title": "Duplication Scoring Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8135",
+  "kind": null,
+  "title": "Cost-of-living Emergency Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8380",
+  "kind": null,
+  "title": "To amend the Congressional Budget and Impoundment Control Act of 1974 to establish certain procedures for consideration of annual appropriation bills, and for other purposes.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8447",
+  "kind": null,
+  "title": "Protecting America from Seasonal and Pandemic Influenza Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8570",
+  "kind": null,
+  "title": "Cost Estimate Clarity Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8569",
+  "kind": null,
+  "title": "No Bias in the Baseline Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8592",
+  "kind": null,
+  "title": "No WAR Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8690",
+  "kind": null,
+  "title": "Pregnant Women in Custody Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8840",
+  "kind": null,
+  "title": "Fair Care Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "8831",
+  "kind": null,
+  "title": "Protecting Our Democracy Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2",
+  "kind": null,
+  "title": "Secure America Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9167",
+  "kind": null,
+  "title": "Public Lands Integrity Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9243",
+  "kind": null,
+  "title": "Wildfire Smoke Emergency Declaration Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9263",
+  "kind": null,
+  "title": "Housing Supply Fund Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9259",
+  "kind": null,
+  "title": "Fair Day in Court for Kids Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9414",
+  "kind": null,
+  "title": "Pell Grant Preservation and Expansion Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9452",
+  "kind": null,
+  "title": "Budgeting for a Better America Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9699",
+  "kind": null,
+  "title": "Drug Deal Disclosure Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hconres",
+  "billNumber": "113",
+  "kind": null,
+  "title": "Establishing the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9877",
+  "kind": null,
+  "title": "Health Equity and Accountability Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9849",
+  "kind": null,
+  "title": "Tuskegee Airmen Memorial Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "9879",
+  "kind": null,
+  "title": "Super Pay-As-You-Go Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10014",
+  "kind": null,
+  "title": "Restoring Accountability in Appropriations Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10078",
+  "kind": null,
+  "title": "Dollar-for-Dollar Deficit Reduction Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10327",
+  "kind": null,
+  "title": "Cost Estimates Improvement Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10462",
+  "kind": null,
+  "title": "Firefighter PFAS Injury Compensation Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10518",
+  "kind": null,
+  "title": "Diversify Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10619",
+  "kind": null,
+  "title": "Spending Safeguard Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10897",
+  "kind": null,
+  "title": "Sami’s Law",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10990",
+  "kind": null,
+  "title": "For the relief of Paula Valentina Albornoz Hernández, Eliana Karina Hernández Peranquive, Nicole Alejandra Albornoz Hernández, and Leonardo Albornoz Rodríguez.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "11039",
+  "kind": null,
+  "title": "Ahmad Butler Pediatric Cancer Hope for a Cure Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "11072",
+  "kind": null,
+  "title": "Forest Bioeconomy Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "11113",
+  "kind": null,
+  "title": "Commission To Study the Potential Creation of a National Museum of American LGBTQI+ History and Culture Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "285",
+  "kind": null,
+  "title": "Fairness for Crime Victims Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "515",
+  "kind": null,
+  "title": "A bill to repeal the Impoundment Control Act of 1974.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "7",
+  "kind": null,
+  "title": "An original concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2025 and setting forth the appropriate budgetary levels for fiscal years 2026 through 2034.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "78",
+  "kind": null,
+  "title": "An original resolution authorizing expenditures by the Committee on the Budget.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1760",
+  "kind": null,
+  "title": "Restoring WIFIA Eligibility Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1903",
+  "kind": "reconciliation",
+  "title": "A bill to prohibit changes to Medicare and Medicaid in reconciliation.",
+  "sources": [
+   "budget"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 1286
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1911",
+  "kind": null,
+  "title": "HEALTH Panel Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2090",
+  "kind": null,
+  "title": "Budget Reform Act of 2025",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2749",
+  "kind": null,
+  "title": "A bill to exempt Medicare from any sequestration under Statutory PAYGO that is caused by the One Big Beautiful Bill Act.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "22",
+  "kind": null,
+  "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2026 and setting forth the appropriate budgetary levels for fiscal years 2027 through 2035.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "458",
+  "kind": null,
+  "title": "A resolution extending the enforcement of certain budgetary points of order in the Senate.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3204",
+  "kind": null,
+  "title": "Preventive Health Savings Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3951",
+  "kind": null,
+  "title": "Balanced Budget Responsibility Act of 2026",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "654",
+  "kind": null,
+  "title": "A resolution expressing the sense of the Senate that the United States should reduce and maintain the Federal unified budget deficit at or below 3 percent of gross domestic product.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4173",
+  "kind": null,
+  "title": "Dollar-for-Dollar Deficit Reduction Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "33",
+  "kind": null,
+  "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2026 and setting forth the appropriate budgetary levels for fiscal years 2027 through 2035.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4372",
+  "kind": null,
+  "title": "No Bias in the Baseline Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4455",
+  "kind": null,
+  "title": "Public Lands Integrity Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "39",
+  "kind": null,
+  "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "38",
+  "kind": null,
+  "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5442",
+  "kind": null,
+  "title": "Cost Estimates Improvement Act",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "40",
+  "kind": null,
+  "title": "A concurrent resolution setting forth the congressional budget for the United States Government for fiscal year 2027 and setting forth the appropriate budgetary levels for fiscal years 2028 through 2036.",
+  "sources": [
+   "budget"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "34",
+  "kind": null,
+  "title": "Justice for 9/11 Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "23",
+  "kind": null,
+  "title": "A resolution recognizing the 4th anniversary of the Trump administration's Secretary of the Air Force announcing Redstone Arsenal in Huntsville, Alabama, as the preferred location for United States Space Command Headquarters.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "95",
+  "kind": null,
+  "title": "Parris Island Protection Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "117",
+  "kind": null,
+  "title": "AMERICANS Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "28",
+  "kind": null,
+  "title": "A resolution honoring the service of women in combat roles in the Armed Forces.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "160",
+  "kind": null,
+  "title": "Aerial Firefighting Enhancement Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "215",
+  "kind": null,
+  "title": "Maintaining Academy Culture and Assuring Retention of Tradition, Honor, and Unity of the Republic Act (MACARTHUR) Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "301",
+  "kind": null,
+  "title": "Border Security is National Security Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "489",
+  "kind": null,
+  "title": "Air Guard STATUS Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "442",
+  "kind": null,
+  "title": "AIM HIGH Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "436",
+  "kind": null,
+  "title": "A bill to amend title 10, United States Code, to modify the organization and authorities of the Assistant Secretaries of Defense with duties relating to industrial base policy and homeland defense.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "435",
+  "kind": null,
+  "title": "IRONDOME Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "418",
+  "kind": null,
+  "title": "Defending Defense Research from Chinese Communist Party Espionage Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "411",
+  "kind": null,
+  "title": "Flight 293 Remembrance Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "406",
+  "kind": null,
+  "title": "Ensuring Naval Readiness Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "69",
+  "kind": null,
+  "title": "An original resolution authorizing expenditures by the Committee on Armed Services.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "807",
+  "kind": null,
+  "title": "Guarding Readiness Resources Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "873",
+  "kind": null,
+  "title": "Fighter Force Preservation and Recapitalization Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "905",
+  "kind": null,
+  "title": "Arsenal Workload Sustainment Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "876",
+  "kind": null,
+  "title": "Pay Our Military Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "963",
+  "kind": null,
+  "title": "Space National Guard Establishment Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "979",
+  "kind": null,
+  "title": "Buying Faster than the Enemy Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "124",
+  "kind": null,
+  "title": "A resolution recognizing the 250th anniversary of the United States Marine Corps.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1032",
+  "kind": null,
+  "title": "Major Richard Star Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "2102",
+  "kind": null,
+  "title": "Major Richard Star Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "127",
+  "kind": null,
+  "title": "A resolution honoring the 108th anniversary of Selfridge Air National Guard Base and the contributions of Selfridge Air National Guard Base to the Armed Forces and national security of the United States.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1122",
+  "kind": null,
+  "title": "BAH Restoration Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1231",
+  "kind": null,
+  "title": "IVF for Military Families Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1226",
+  "kind": null,
+  "title": "Restoring Fort Leonard Wood Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1346",
+  "kind": null,
+  "title": "Defense Quantum Acceleration Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1331",
+  "kind": null,
+  "title": "Quantum National Security Coordination and Competition Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1362",
+  "kind": null,
+  "title": "SAFE Supply Chains Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1456",
+  "kind": null,
+  "title": "Military Installation Retail Security Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1530",
+  "kind": null,
+  "title": "SERVE Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1524",
+  "kind": null,
+  "title": "William S. Knudsen Defense Remobilization Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1539",
+  "kind": null,
+  "title": "Depot Investment Reform Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1550",
+  "kind": null,
+  "title": "Improving SCRA Benefit Utilization Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "13",
+  "kind": null,
+  "title": "A concurrent resolution recognizing the critical importance of the United States Special Operations Forces community and expressing support for the designation of SOF Week.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1641",
+  "kind": null,
+  "title": "RESTORE Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1632",
+  "kind": null,
+  "title": "Defense Workforce Integration Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1747",
+  "kind": null,
+  "title": "Promoting Classical Learning Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1775",
+  "kind": null,
+  "title": "Protecting AI and Cloud Competition in Defense Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1804",
+  "kind": null,
+  "title": "Presidential Airlift Security Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1915",
+  "kind": null,
+  "title": "Remove the Stain Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1859",
+  "kind": null,
+  "title": "Ready Reserve Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1864",
+  "kind": null,
+  "title": "No Safe Harbor for the Enemy Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1908",
+  "kind": null,
+  "title": "A bill to require the Under Secretary of Defense for Intelligence and Security to complete a threat assessment regarding unmanned aircraft systems at or near the international borders of the United States, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1861",
+  "kind": null,
+  "title": "Servicemember Healthcare Freedom Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1869",
+  "kind": null,
+  "title": "HOVER Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1951",
+  "kind": null,
+  "title": "RESCUE Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1976",
+  "kind": null,
+  "title": "Skillbridge Congressional Fellowship Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "264",
+  "kind": null,
+  "title": "A resolution to support the naming of certain United States Navy ships after notable civil rights leaders and to strongly encourage the Department of Defense not to change the names of such ships.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1978",
+  "kind": null,
+  "title": "Defense Technology Hubs Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "1988",
+  "kind": null,
+  "title": "A bill to prohibit the participation of males in athletic programs or activities at the military service academies that are designated for women or girls.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2006",
+  "kind": null,
+  "title": "Fit to Serve Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2025",
+  "kind": null,
+  "title": "CMV–22 Reliability and Readiness Enhancement Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2030",
+  "kind": null,
+  "title": "CMV–22 Readiness Enhancement and Industrial Sustainment Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2070",
+  "kind": null,
+  "title": "Insurrection Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2075",
+  "kind": null,
+  "title": "Future Long Range Assault Aircraft Medical Evacuation and Special Operations Procurement Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2080",
+  "kind": null,
+  "title": "FLRAA Production Acceleration Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "280",
+  "kind": null,
+  "title": "A resolution celebrating the 250th birthday of the United States Army and honoring the bravery and patriotism of soldiers and veterans from Fort Leavenworth, Kansas and Fort Riley, Kansas.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2097",
+  "kind": null,
+  "title": "COVID–19 Military Backpay Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2091",
+  "kind": null,
+  "title": "Restoring Lethality Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2092",
+  "kind": null,
+  "title": "REFOCUS DODEA Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2109",
+  "kind": null,
+  "title": "Dyess CDC Addition Design Authorization Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2135",
+  "kind": null,
+  "title": "Prototype to Production Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2136",
+  "kind": null,
+  "title": "Smart Pricing Practices Permanence Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2137",
+  "kind": null,
+  "title": "Expedited Delivery Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2139",
+  "kind": null,
+  "title": "PRIME Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2138",
+  "kind": null,
+  "title": "Buy-to-Budget Flexibility Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2105",
+  "kind": null,
+  "title": "Dyess Air Base Access Infrastructure Design Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2142",
+  "kind": null,
+  "title": "GOLDEN DOME Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2176",
+  "kind": null,
+  "title": "NNSA Infrastructure Improvements Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2199",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to issue regulations requiring that optional combat boots worn by members of the Armed Forces wear be made in the United States, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2193",
+  "kind": null,
+  "title": "Expanding Access to Military Child Care Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2198",
+  "kind": null,
+  "title": "Military in Law Enforcement Accountability Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2214",
+  "kind": null,
+  "title": "Future of Defense Manufacturing Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2213",
+  "kind": null,
+  "title": "Nikolas Hughey SAFE Homes for Kids Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2209",
+  "kind": null,
+  "title": "Warrior Right to Repair Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2218",
+  "kind": null,
+  "title": "Combat Action Recognition and Evaluation (CARE) for Remotely Piloted Aircraft (RPA) Crews Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2259",
+  "kind": null,
+  "title": "Protecting Military Bases from Connected Vehicles of Concern Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2240",
+  "kind": null,
+  "title": "Expanding Defense Community Partnerships Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2239",
+  "kind": null,
+  "title": "Improving Access to Prenatal Care for Military Families Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2271",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to submit a report on security cooperation with Guyana.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2296",
+  "kind": "ndaa",
+  "title": "National Defense Authorization Act for Fiscal Year 2026",
+  "sources": [
+   "armed_services"
+  ],
+  "versions": 2,
+  "latestType": "Engrossed in Senate",
+  "latestChars": 3329229
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2277",
+  "kind": null,
+  "title": "GPS Resiliency Report Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2311",
+  "kind": null,
+  "title": "State Accountability for Federal Deployment Costs Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2334",
+  "kind": null,
+  "title": "Waste and Illegal Property Eradication (WIPE) Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2370",
+  "kind": null,
+  "title": "A bill to provide for eligibility for veterans of Operation End Sweep for the Vietnam Service Medal.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2422",
+  "kind": null,
+  "title": "ICBM Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2389",
+  "kind": null,
+  "title": "ARMOR Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2448",
+  "kind": null,
+  "title": "Health Care Fairness for Military Families Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2482",
+  "kind": null,
+  "title": "TRICARE Travel Improvement Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2472",
+  "kind": null,
+  "title": "Department of Defense PFAS Discharge Prevention Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2506",
+  "kind": null,
+  "title": "SkyFoundry Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2539",
+  "kind": null,
+  "title": "Chairman James Mountain Inhofe Recognition Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2604",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to establish the Artificial General Intelligence Steering Committee, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2602",
+  "kind": null,
+  "title": "A bill to amend title 10, United States Code, to expand the scope of affirmation of authority for cyber operations to include defense of critical infrastructure of the Department of Defense, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2607",
+  "kind": null,
+  "title": "A bill to prohibit the availability of funds to modify authorities of the Commander of United States Cyber Command, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2606",
+  "kind": null,
+  "title": "A bill to require the Commander of United States Cyber Command to complete development of a roadmap for industry collaboration on artificial intelligence-enabled cyber capabilities for cyberspace operations of the Department of Defense, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2599",
+  "kind": null,
+  "title": "A bill to provide for modifications to the State Partnership Program selection analysis.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2600",
+  "kind": null,
+  "title": "A bill to require a Defense Science Board study on optimal organizational structure for digital solutions.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2601",
+  "kind": null,
+  "title": "A bill to improve the planning, programming, and budget coordination for operations of cyber mission force of the Armed Forces, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2575",
+  "kind": null,
+  "title": "Healthcare for Our Troops Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2603",
+  "kind": null,
+  "title": "A bill to amend title 10, United States Code, to designate the Assistant Secretary of Defense for Cyber Policy as principal staff assistant to the Secretary of Defense on matters within the responsibility of the Assistant Secretary, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2605",
+  "kind": null,
+  "title": "A bill to amend title 10, United States Code, to improve recruitment and retention of the cyber workforce of the Department of Defense, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2648",
+  "kind": null,
+  "title": "Protecting Public Naval Shipyards Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2688",
+  "kind": null,
+  "title": "District of Columbia National Guard Home Rule Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2685",
+  "kind": null,
+  "title": "Department of War Restoration Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2745",
+  "kind": null,
+  "title": "Federal Firefighter Cancer Detection and Prevention Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2772",
+  "kind": null,
+  "title": "Commissary Healthy Options and servicemember Welfare (CHOW) Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2803",
+  "kind": null,
+  "title": "SUN Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2809",
+  "kind": null,
+  "title": "Transparency in Contracting Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2848",
+  "kind": null,
+  "title": "DoD COW Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2884",
+  "kind": null,
+  "title": "China Military Power Transparency Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "2930",
+  "kind": null,
+  "title": "Smarter Approaches to Nuclear Expenditures Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3052",
+  "kind": null,
+  "title": "A bill to promote recruiter access to secondary schools.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3053",
+  "kind": null,
+  "title": "A bill to require a plan to modernize the nuclear security enterprise.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3090",
+  "kind": null,
+  "title": "No Nuclear Testing Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3106",
+  "kind": null,
+  "title": "No Nuclear Testing Without Approval Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3118",
+  "kind": null,
+  "title": "Respect the Chief Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3163",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to seek to engage appropriate officials of Taiwan in a joint program with Taiwan to enable the fielding of uncrewed systems and counter-uncrewed systems capabilities.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3161",
+  "kind": null,
+  "title": "Protecting DOD Data Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3162",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to carry out a pilot program under which the Secretary shall develop and implement a comprehensive wastewater surveillance system at certain installations of the Department of Defense, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3154",
+  "kind": null,
+  "title": "Service Academies District of Columbia Equality Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3153",
+  "kind": null,
+  "title": "CLEAR Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3164",
+  "kind": null,
+  "title": "A bill to require a briefing on increasing procurement of strategic and critical materials from sources in the United States.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3160",
+  "kind": null,
+  "title": "A bill to provide for interagency tabletop exercises to assess the impacts of Department of Defense decisions during crises and evaluate United States Government tools available to augment Department of Defense capabilities in competition, crisis, and conflict, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3185",
+  "kind": null,
+  "title": "ANCHOR for Military Families Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3181",
+  "kind": null,
+  "title": "REVOKE Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3203",
+  "kind": null,
+  "title": "Enhancing Arctic Readiness Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "519",
+  "kind": null,
+  "title": "A resolution recognizing the achievements and contributions of the AH-64 Apache attack helicopter to the national defense of the United States and its allies and honoring the dedication, service, and sacrifice of the United States Army aviators, maintainers, and support personnel who operate and sustain the Apache.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3454",
+  "kind": null,
+  "title": "GUARD Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3449",
+  "kind": null,
+  "title": "NOTICE Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3445",
+  "kind": null,
+  "title": "A bill to require the provision of alternative drinking water to households whose private drinking water is contaminated with perfluorooctanesulfonic acid and perfluorooctanoic acid substances from activities of the Department of Defense.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3463",
+  "kind": null,
+  "title": "Protect Greenbury Point Conservation Area Act of 2025",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3446",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to submit a strategy to accelerate the response efforts of the Department of Defense with respect to releases of perfluoroalkyl substances or polyfluoroalkyl substances from the activities of the Department.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3450",
+  "kind": null,
+  "title": "Emergency Response Authority Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3541",
+  "kind": null,
+  "title": "A bill to increase competition in Defense contracting, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3539",
+  "kind": null,
+  "title": "A bill to require the release of video of strikes conducted on September 2, 2025, against designated terrorist organizations in the area of responsibility of the United States Southern Command.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3563",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense assess and, as appropriate, implement open technical standards for digital content provenance, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3619",
+  "kind": null,
+  "title": "Department of Defense Comprehensive Cyber Workforce Strategy Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3654",
+  "kind": null,
+  "title": "MOLD Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7194",
+  "kind": null,
+  "title": "Nicholas Dockery Medal of Honor Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "7211",
+  "kind": null,
+  "title": "To authorize the President to award the Medal of Honor to John W. Ripley for acts of valor during the Vietnam War, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3781",
+  "kind": null,
+  "title": "A bill to authorize the President to award the Medal of Honor to James Capers, Jr., for acts of valor as a member of the Marine Corps during the Vietnam War",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sconres",
+  "billNumber": "27",
+  "kind": null,
+  "title": "A concurrent resolution celebrating the 125th Anniversary of the Army Nurse Corps.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3902",
+  "kind": null,
+  "title": "RECEIPTS Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "3899",
+  "kind": null,
+  "title": "Maverick Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4015",
+  "kind": null,
+  "title": "Stop Militarizing Our Streets Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4077",
+  "kind": null,
+  "title": "Trucking Security and CCP Disclosure Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4113",
+  "kind": null,
+  "title": "AI Guardrails Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4106",
+  "kind": null,
+  "title": "Rx ACCESS Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "648",
+  "kind": null,
+  "title": "A resolution honoring the memory, service, and sacrifice of Master Sergeant Nicole M. Amor, United States Army Reserve.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "651",
+  "kind": null,
+  "title": "A resolution honoring the USS Massachusetts (SSN-798) Virginia Class nuclear submarine and her crew on the historic occasion of her commissioning, on March 28, 2026.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4161",
+  "kind": null,
+  "title": "Maverick Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4212",
+  "kind": null,
+  "title": "Prioritizing the Warfighter in Defense Contracting Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "663",
+  "kind": null,
+  "title": "A resolution honoring the service and sacrifice of the Ohio Air National Guard airmen who were killed in the Boeing KC-135 Stratotanker crash in Iraq during Operation Epic Fury.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4253",
+  "kind": null,
+  "title": "JROTC POWER Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4285",
+  "kind": null,
+  "title": "Guard Equal Benefits for Federal Missions Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4335",
+  "kind": null,
+  "title": "HERO Child Care for Military Families Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4374",
+  "kind": null,
+  "title": "Airpower Acceleration Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4375",
+  "kind": null,
+  "title": "RETAIN Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4373",
+  "kind": null,
+  "title": "Fighter Aircrew Career Flexibility Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "691",
+  "kind": null,
+  "title": "A resolution supporting the designation of April 2026 as the \"Month of the Military Child\".",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4474",
+  "kind": null,
+  "title": "Servicemember Civilian Transition Support Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4495",
+  "kind": null,
+  "title": "Reactors at Risk Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4521",
+  "kind": null,
+  "title": "Army Organic Industrial Base Mineral Partnerships Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4537",
+  "kind": null,
+  "title": "A bill to repeal the Military Selective Service Act.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4544",
+  "kind": null,
+  "title": "Stop Fueling Cartel Violence Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4574",
+  "kind": null,
+  "title": "MARCH for Military Servicemembers Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4607",
+  "kind": null,
+  "title": "DOD and USDA Interagency Research Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4614",
+  "kind": null,
+  "title": "Stars and Stripes Editorial Independence Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4626",
+  "kind": null,
+  "title": "PERFECT Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4630",
+  "kind": null,
+  "title": "A bill to prioritize the finalization of design requirements for new Ready Reserve Force vessels, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4633",
+  "kind": null,
+  "title": "Unmanned and Autonomous Systems Strategy Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4648",
+  "kind": null,
+  "title": "A bill to improve transparency with respect to foreign influence on Department of Defense contractors.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4656",
+  "kind": null,
+  "title": "Secure and Accountable Military AI Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4677",
+  "kind": null,
+  "title": "SUSTAIN Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4693",
+  "kind": null,
+  "title": "NEW HORIZON Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4682",
+  "kind": null,
+  "title": "Ultimate Human Responsibility in Defense Systems Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4683",
+  "kind": null,
+  "title": "WARP Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4685",
+  "kind": null,
+  "title": "Ending Double Dealing Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4707",
+  "kind": null,
+  "title": "Responsible Artificial Intelligence Defense Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4697",
+  "kind": null,
+  "title": "HALO Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4718",
+  "kind": null,
+  "title": "Restore Military Families’ Voices Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4768",
+  "kind": null,
+  "title": "A bill to provide for a requirement for networked autonomous kinetic capability against small unmanned aircraft systems.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4766",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to establish a pilot program to evaluate the safety, quality, and qualification pathways of printable energetic feedstocks for controlled additive manufacturing applications.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4783",
+  "kind": null,
+  "title": "COMPASS Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4784",
+  "kind": "ndaa",
+  "title": "National Defense Authorization Act for Fiscal Year 2027",
+  "sources": [
+   "armed_services"
+  ],
+  "versions": 1,
+  "latestType": "Reported to Senate",
+  "latestChars": 1766530
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4799",
+  "kind": null,
+  "title": "Slash the Pentagon Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4801",
+  "kind": null,
+  "title": "Duty Status Reform Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4807",
+  "kind": null,
+  "title": "Honor Gold Star Families Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4858",
+  "kind": null,
+  "title": "Alaska National Guard Rural Community Revival Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4930",
+  "kind": null,
+  "title": "Unmanned System Command and Control Integration Assessment Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4894",
+  "kind": null,
+  "title": "FUSE Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "4999",
+  "kind": null,
+  "title": "Luxury JET Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5139",
+  "kind": null,
+  "title": "National Quantum Readiness Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5185",
+  "kind": null,
+  "title": "Audit the Pentagon Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5176",
+  "kind": null,
+  "title": "National Guard for National Service Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5189",
+  "kind": "ndaa",
+  "title": "A bill to amend title 10, United States Code, and the National Defense Authorization Act for Fiscal Year 1994, to codify and clarify gender neutral standards for members of certain Armed Forces, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ],
+  "versions": 1,
+  "latestType": "Introduced in Senate",
+  "latestChars": 6651
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5247",
+  "kind": null,
+  "title": "Defense Community Infrastructure Program Tribal Eligibility Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5255",
+  "kind": null,
+  "title": "Military Chaplains Modernization Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5348",
+  "kind": null,
+  "title": "Depot Data Transparency Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5343",
+  "kind": null,
+  "title": "Military Leadership Removal Transparency Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5300",
+  "kind": null,
+  "title": "Honoring the Sacrifice of Troops in War Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5345",
+  "kind": null,
+  "title": "A bill to provide for the delivery of artificial intelligence functional bills of materials, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5288",
+  "kind": null,
+  "title": "Protecting Pentagon Press Access Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5349",
+  "kind": null,
+  "title": "DEPOTS Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5329",
+  "kind": null,
+  "title": "Space Superiority Readiness Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5344",
+  "kind": null,
+  "title": "A bill to require the Secretary of the Army to submit a report on efforts to support the production, testing, and sustainment of autonomous maneuver systems, components for such systems, and low-cost interceptors.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5342",
+  "kind": null,
+  "title": "A bill to require a report on the advisability and feasibility of establishing a Drone Center of Excellence within the Army National Guard.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5340",
+  "kind": null,
+  "title": "A bill to require a drone posture review.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5375",
+  "kind": null,
+  "title": "ARCH Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "hr",
+  "billNumber": "10159",
+  "kind": null,
+  "title": "To authorize the Secretary of the Army to convey to the State of North Carolina a certain parcel of real property located at Fort Bragg, North Carolina, on which the State shall construct a veterans’ State home, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "869",
+  "kind": null,
+  "title": "A resolution expressing the sense of the Senate that the third Friday of September should be recognized as \"National POW/MIA Recognition Day\".",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5555",
+  "kind": null,
+  "title": "PFAS RAPID Response Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5538",
+  "kind": null,
+  "title": "A bill to direct the Secretary of the Navy to recognize certain aspects of the National Navy UDT-SEAL Museum in Fort Pierce, Florida, as a national memorial, national memorial garden, and national K9 memorial, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5517",
+  "kind": null,
+  "title": "Fort Bragg Land Transfer for Veterans Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5504",
+  "kind": null,
+  "title": "A bill to require the Secretary of Defense to establish a pilot program on Department of Defense partnerships with institutions of higher education recognized in the National Centers of Academic Excellence in Cybersecurity program for Cyber Research, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5542",
+  "kind": null,
+  "title": "Military Officer Promotion Integrity Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5601",
+  "kind": null,
+  "title": "Insider Threat Reporting and Security Guidance Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5597",
+  "kind": null,
+  "title": "Service Academy Testing Enhancement Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5596",
+  "kind": null,
+  "title": "Military DEI Repeal Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5599",
+  "kind": null,
+  "title": "River Ridge Land Conveyance Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5590",
+  "kind": null,
+  "title": "Electric Grid Supply Chain Security Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5598",
+  "kind": null,
+  "title": "Blocking Foreign Cellular Modules in Defense Systems Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5680",
+  "kind": null,
+  "title": "MILLER Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5655",
+  "kind": null,
+  "title": "A bill to express the sense of Congress that the Secretary of the Navy should name an appropriate United States Navy ship in honor of the Battle of Cowpens, which took place on January 17, 1781, and for other purposes.",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5678",
+  "kind": null,
+  "title": "NAMES Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5679",
+  "kind": null,
+  "title": "NO SELF Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5686",
+  "kind": null,
+  "title": "No Public Executions in America Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5683",
+  "kind": null,
+  "title": "Best Practices for Military Family Child Care Homes Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5693",
+  "kind": null,
+  "title": "Transportation Relief for Servicemembers at Remote Locations Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5712",
+  "kind": null,
+  "title": "WIPE OUT Burn Pits Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5716",
+  "kind": null,
+  "title": "Guard the Skies Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5726",
+  "kind": null,
+  "title": "Office of Strategic Services Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5739",
+  "kind": null,
+  "title": "One Sky Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5779",
+  "kind": null,
+  "title": "Preeclampsia Prevention for Military Moms Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5771",
+  "kind": null,
+  "title": "Military HOME Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5773",
+  "kind": null,
+  "title": "Continuity of Care During Military Moves Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5778",
+  "kind": null,
+  "title": "Military Family Diaper Assistance Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5794",
+  "kind": null,
+  "title": "Merit-Based Military Promotions Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5772",
+  "kind": null,
+  "title": "Military Family Limb Loss Support Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5829",
+  "kind": null,
+  "title": "Quantum Defense Readiness Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5824",
+  "kind": null,
+  "title": "Defense Artificial Intelligence Oversight Act of 2026",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "s",
+  "billNumber": "5828",
+  "kind": null,
+  "title": "OPSEC Act",
+  "sources": [
+   "armed_services"
+  ]
+ },
+ {
+  "congress": 119,
+  "billType": "sres",
+  "billNumber": "983",
+  "kind": null,
+  "title": "A resolution remembering the December 6, 2019, terrorist attack at Naval Air Station Pensacola and commemorating those who lost their lives, and those who were injured, in the line of duty.",
+  "sources": [
+   "armed_services"
+  ]
+ }
+]

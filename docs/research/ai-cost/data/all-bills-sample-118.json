@@ -1,0 +1,906 @@
+{
+ "congress": 118,
+ "totalBills": 19315,
+ "sample": [
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "21",
+   "offset": 99,
+   "versions": 3,
+   "latestType": "Referred in Senate",
+   "latestChars": 5692
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "91",
+   "offset": 237,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2855
+  },
+  {
+   "congress": 118,
+   "billType": "hjres",
+   "billNumber": "17",
+   "offset": 361,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1276
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "359",
+   "offset": 413,
+   "versions": 5,
+   "latestType": "Reported to Senate",
+   "latestChars": 5700
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "566",
+   "offset": 770,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1444
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "555",
+   "offset": 781,
+   "versions": 2,
+   "latestType": "Reported in House",
+   "latestChars": 7579
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "195",
+   "offset": 916,
+   "versions": 3,
+   "latestType": "Engrossed in Senate",
+   "latestChars": 10581
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "177",
+   "offset": 918,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 8692
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "305",
+   "offset": 1326,
+   "versions": 2,
+   "latestType": "Engrossed in Senate",
+   "latestChars": 7343
+  },
+  {
+   "congress": 118,
+   "billType": "hconres",
+   "billNumber": "16",
+   "offset": 1861,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 6566
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "1245",
+   "offset": 2163,
+   "versions": 2,
+   "latestType": "Reported in House",
+   "latestChars": 1918
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "650",
+   "offset": 2346,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 976
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "671",
+   "offset": 2414,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 2779
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "672",
+   "offset": 2422,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 2174
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "1540",
+   "offset": 2750,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 5349
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "878",
+   "offset": 2989,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 5365
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "1680",
+   "offset": 3032,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 13488
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "1815",
+   "offset": 3266,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 10623
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2317",
+   "offset": 3438,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1118
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "1984",
+   "offset": 3805,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1368
+  },
+  {
+   "congress": 118,
+   "billType": "sres",
+   "billNumber": "140",
+   "offset": 4049,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 4683
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "1091",
+   "offset": 4055,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 7702
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2440",
+   "offset": 4105,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4097
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2577",
+   "offset": 4298,
+   "versions": 2,
+   "latestType": "Reported in House",
+   "latestChars": 12912
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2697",
+   "offset": 4439,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 64757
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2683",
+   "offset": 4444,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1769
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2696",
+   "offset": 4453,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 968
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "2888",
+   "offset": 4878,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 32336
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "1524",
+   "offset": 5408,
+   "versions": 2,
+   "latestType": "Reported to Senate",
+   "latestChars": 24422
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "3241",
+   "offset": 5600,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4462
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "3403",
+   "offset": 5878,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4975
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "1798",
+   "offset": 6407,
+   "versions": 2,
+   "latestType": "Reported to Senate",
+   "latestChars": 99235
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "1909",
+   "offset": 6729,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 3623
+  },
+  {
+   "congress": 118,
+   "billType": "sres",
+   "billNumber": "249",
+   "offset": 6896,
+   "versions": 1,
+   "latestType": "Agreed to Senate",
+   "latestChars": 1738
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2137",
+   "offset": 7399,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 4225
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2194",
+   "offset": 7425,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 4045
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4442",
+   "offset": 7645,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 29806
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4519",
+   "offset": 7774,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 7067
+  },
+  {
+   "congress": 118,
+   "billType": "hres",
+   "billNumber": "587",
+   "offset": 8037,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2648
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2425",
+   "offset": 8293,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 18312
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4797",
+   "offset": 8342,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2976
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4832",
+   "offset": 8387,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 8659
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4820",
+   "offset": 8398,
+   "versions": 1,
+   "latestType": "Reported in House",
+   "latestChars": 246822
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "4944",
+   "offset": 8584,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 6441
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2641",
+   "offset": 8758,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 5874
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "5043",
+   "offset": 8897,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 7399
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "5342",
+   "offset": 9268,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 15821
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2774",
+   "offset": 9410,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 1314
+  },
+  {
+   "congress": 118,
+   "billType": "sjres",
+   "billNumber": "45",
+   "offset": 9488,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 2111
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "5482",
+   "offset": 9546,
+   "versions": 2,
+   "latestType": "Reported in House",
+   "latestChars": 14156
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "2834",
+   "offset": 9605,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 60363
+  },
+  {
+   "congress": 118,
+   "billType": "hres",
+   "billNumber": "698",
+   "offset": 9628,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4021
+  },
+  {
+   "congress": 118,
+   "billType": "sres",
+   "billNumber": "381",
+   "offset": 10096,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 4276
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3028",
+   "offset": 10267,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 10385
+  },
+  {
+   "congress": 118,
+   "billType": "hres",
+   "billNumber": "767",
+   "offset": 10339,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 9204
+  },
+  {
+   "congress": 118,
+   "billType": "hres",
+   "billNumber": "792",
+   "offset": 10456,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2590
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6046",
+   "offset": 10669,
+   "versions": 2,
+   "latestType": "Engrossed in House",
+   "latestChars": 6733
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6081",
+   "offset": 10726,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2038
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3205",
+   "offset": 10881,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 9274
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6198",
+   "offset": 10927,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 8594
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6204",
+   "offset": 10942,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 3410
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6223",
+   "offset": 10979,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1568
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3243",
+   "offset": 11030,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 3796
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6286",
+   "offset": 11124,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2559
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6471",
+   "offset": 11399,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1433
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6539",
+   "offset": 11529,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 10437
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6605",
+   "offset": 11649,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 6100
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3511",
+   "offset": 11897,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 6997
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3501",
+   "offset": 11908,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 39364
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6822",
+   "offset": 12073,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2789
+  },
+  {
+   "congress": 118,
+   "billType": "hconres",
+   "billNumber": "81",
+   "offset": 12109,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 6524
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "6860",
+   "offset": 12126,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 3000
+  },
+  {
+   "congress": 118,
+   "billType": "sres",
+   "billNumber": "562",
+   "offset": 12979,
+   "versions": 1,
+   "latestType": "Agreed to Senate",
+   "latestChars": 3981
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "7508",
+   "offset": 13228,
+   "versions": 5,
+   "latestType": "Public Law",
+   "latestChars": 1184
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "3960",
+   "offset": 13599,
+   "versions": 4,
+   "latestType": "Public Law",
+   "latestChars": 1125
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "4036",
+   "offset": 13840,
+   "versions": 2,
+   "latestType": "Reported to Senate",
+   "latestChars": 35567
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "7869",
+   "offset": 14019,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4673
+  },
+  {
+   "congress": 118,
+   "billType": "sres",
+   "billNumber": "662",
+   "offset": 14471,
+   "versions": 1,
+   "latestType": "Agreed to Senate",
+   "latestChars": 2374
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "8326",
+   "offset": 14854,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1230
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "4333",
+   "offset": 14958,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 1541
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "8370",
+   "offset": 15000,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 25462
+  },
+  {
+   "congress": 118,
+   "billType": "hres",
+   "billNumber": "1246",
+   "offset": 15181,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2845
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "8517",
+   "offset": 15256,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4218
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "8587",
+   "offset": 15394,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1042
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "4496",
+   "offset": 15635,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 5474
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "8963",
+   "offset": 16136,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1265
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "4662",
+   "offset": 16204,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 3740
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9004",
+   "offset": 16232,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 10820
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9018",
+   "offset": 16234,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 1836
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9343",
+   "offset": 17011,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2500
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9410",
+   "offset": 17092,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 3587
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9431",
+   "offset": 17130,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 3670
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9565",
+   "offset": 17313,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 3231
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "5129",
+   "offset": 17610,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 11777
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9815",
+   "offset": 17823,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 2687
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "9944",
+   "offset": 18169,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 5752
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "10019",
+   "offset": 18242,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 4054
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "5336",
+   "offset": 18487,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 62195
+  },
+  {
+   "congress": 118,
+   "billType": "hr",
+   "billNumber": "10216",
+   "offset": 18579,
+   "versions": 1,
+   "latestType": "Introduced in House",
+   "latestChars": 21346
+  },
+  {
+   "congress": 118,
+   "billType": "s",
+   "billNumber": "5456",
+   "offset": 18838,
+   "versions": 1,
+   "latestType": "Introduced in Senate",
+   "latestChars": 4802
+  }
+ ]
+}
