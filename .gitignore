@@ -12,6 +12,9 @@ docker-compose.yml
 billtrax.db
 *.db
 data/
+!docs/research/*/data/
+docs/research/*.html
+docs/research/*_files/
 .test/
 playwright-report/
 test-results/

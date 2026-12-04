@@ -1,0 +1,311 @@
+---
+title: "What BillTrax's AI features cost to run"
+date: 2026-12-04
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+jupyter: python3
+---
+
+## The short answers
+
+| Question | Answer |
+|---|---|
+| Which API does BillTrax call? | Anthropic's Messages API by default, through the Vercel AI SDK (`src/lib/ai.ts`). Setting `AI_PROVIDER=openai` or `deepseek` switches to an OpenAI-compatible API at `AI_BASE_URL`. |
+| Which model? | `AI_MODEL`, default `claude-sonnet-4-6`. |
+| Whose account pays? | Whoever deploys it: one server-side key in `AI_API_KEY`. Every visitor's AI request is billed to that key. Visitors never sign in to an AI account. |
+| What happens with no key? | Ingest skips bill summaries; on-demand features fail when called. |
+| What would all bills cost? | See [the cost tables](#cost-per-congress). |
+
+```{python}
+#| code-fold: true
+import json
+import math
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+HERE = Path("ai-cost")
+DATA = HERE / "data"
+sys.path.insert(0, str(HERE))
+from count_tokens import SCHEMAS, SECTION_FRAME, TEMPLATES  # noqa: E402
+```
+
+## The AI calls BillTrax makes
+
+Six calls, all through `generateObject`/`streamObject`, so each sends a JSON schema and gets JSON back.
+
+| Call | Code | Triggered by | Who can trigger it | Cached | Input sent |
+|---|---|---|---|---|---|
+| Bill summary | `src/lib/bill-summaries.ts` | `scripts/ingest.ts`, latest version of each bill | the operator, at ingest | yes, by text hash | first 25,000 characters of the bill text |
+| Diff summary | `src/app/api/bills/[id]/summarize/route.ts` | "summarize" on the compare page | anyone, no login | yes, per version pair | up to 40 changed sections, 300 characters each |
+| Section classification | `src/lib/classifications.ts` | "classify" on a bill | logged-in users | yes, until reclassified | every section of one version, 500 characters each, 30 per request |
+| Topic match | `src/app/api/topics/match/route.ts` | matching a saved topic to a version | logged-in users | no | up to 25 sections, 600 characters each |
+| Search term expansion | `src/app/api/search/route.ts` | topic search | anyone, no login | in memory, per server process | the search topic |
+
+The bill summary is the only call that runs for every bill without a person asking. The others cost money only when someone uses them, so their totals below are what it would cost if someone used them on every bill.
+
+## How many bills
+
+BillTrax ingests **money bills**: bills referred to the House and Senate Appropriations, Budget and Armed Services committees that `classifyMoneyBill` (`src/lib/money-bills.ts`) accepts. `list-money-bills.ts` runs that same discovery for the 118th and 119th Congresses and, for each money bill, counts its text versions and downloads its latest version's text.
+
+For comparison, `sample-all-bills.ts` samples 100 bills at random from each Congress's full bill list.
+
+```{python}
+money = pd.concat(
+    [pd.DataFrame(json.loads((DATA / f"money-bills-{c}.json").read_text())) for c in (118, 119)]
+)
+money = money[money["kind"].notna()].copy()
+money["versions"] = money["versions"].astype(int)
+money["latestChars"] = money["latestChars"].astype(int)
+
+samples = {c: json.loads((DATA / f"all-bills-sample-{c}.json").read_text()) for c in (118, 119)}
+sample = pd.concat([pd.DataFrame(s["sample"]) for s in samples.values()])
+total_bills = {c: s["totalBills"] for c, s in samples.items()}
+
+counts = pd.DataFrame(
+    {
+        "all bills": [total_bills[c] for c in (118, 119)],
+        "money bills": [int((money["congress"] == c).sum()) for c in (118, 119)],
+        "money-bill text versions": [int(money.loc[money["congress"] == c, "versions"].sum()) for c in (118, 119)],
+        "median money-bill text (chars)": [int(money.loc[money["congress"] == c, "latestChars"].median()) for c in (118, 119)],
+        "largest money-bill text (chars)": [int(money.loc[money["congress"] == c, "latestChars"].max()) for c in (118, 119)],
+    },
+    index=["118th", "119th"],
+)
+counts
+```
+
+```{python}
+money.groupby(["congress", "kind"]).size().unstack(0, fill_value=0).rename_axis(None)
+```
+
+## Tokens
+
+Prices are per token, so every character count above has to become a token count.
+
+```{python}
+#| code-fold: true
+measured = DATA / "token-counts.json"
+MODELS = ["claude-sonnet-4-6", "claude-sonnet-5-5", "claude-haiku-5-5"]
+
+if measured.exists():
+    counted = json.loads(measured.read_text())["models"]
+    CPT = {m: counted[m]["chars_per_token"] for m in MODELS}
+    FIXED = {m: {k: v["with_schema"] for k, v in counted[m]["prompt_fixed_tokens"].items()} for m in MODELS}
+    FRAME = {m: counted[m]["section_frame_tokens"] for m in MODELS}
+    TOKEN_SOURCE = "measured with count_tokens.py"
+else:
+    # Anthropic's rule of thumb is about 3.5 characters per token for English. Sonnet 5.5
+    # and Haiku 5.5 use a newer tokenizer that counts the same text as about 30% more tokens.
+    CPT = {"claude-sonnet-4-6": 3.5, "claude-sonnet-5-5": 3.5 / 1.3, "claude-haiku-5-5": 3.5 / 1.3}
+    FIXED = {
+        m: {k: (len(TEMPLATES[k]) + len(json.dumps(SCHEMAS[k]))) / CPT[m] for k in TEMPLATES}
+        for m in MODELS
+    }
+    FRAME = {m: len(SECTION_FRAME) / CPT[m] for m in MODELS}
+    TOKEN_SOURCE = "assumed (3.5 characters per token; 30% more for the newer tokenizer)"
+
+pd.DataFrame(
+    {
+        "characters per token": [round(CPT[m], 2) for m in MODELS],
+        **{f"fixed tokens: {k}": [round(FIXED[m][k]) for m in MODELS] for k in TEMPLATES},
+    },
+    index=MODELS,
+).T
+```
+
+Token counts here are **`{python} TOKEN_SOURCE`**. `count_tokens.py` replaces the assumption with counts from Anthropic's free `count_tokens` endpoint on real bill text; it needs a working `ANTHROPIC_API_KEY`, and the report picks the counts up from `data/token-counts.json` on the next render.
+
+### Output tokens
+
+Output cannot be counted without running the model, so these are estimates of the JSON each schema asks for, in characters:
+
+```{python}
+OUT_CHARS = {
+    "bill_summary": 1500,  # summary (60–1200 chars) + audience + up to 3 provisions
+    "diff_summary": 2000,  # headline + up to 5 key changes + added/removed headings + dollar changes
+    "classify_per_section": 95,  # {"sectionId":"<uuid>","label":"funding_opportunity","confidence":0.9},
+    "topic_match_per_match": 200,  # sectionId + relevance + one-sentence reason
+    "search_terms": 150,  # 5–8 short terms
+}
+pd.Series(OUT_CHARS, name="output characters").to_frame()
+```
+
+None of the calls asks for extended thinking. Sonnet 5.5 and Haiku 5.5 think by default, and thinking is billed as output, so the costs below for those two models hold only if BillTrax turns thinking off for them (`thinking: {type: "disabled"}` on Haiku 5.5, `{type: "between_tools"}` on Sonnet 5.5).
+
+### Section sizes and diff sizes
+
+Classification and diff-summary inputs depend on how a bill splits into sections, which only the local database has. These come from the three bills in the local copy (`data/local-versions.csv`, `data/local-diffs.csv`):
+
+```{python}
+local_v = pd.read_csv(DATA / "local-versions.csv")
+local_d = pd.read_csv(DATA / "local-diffs.csv")
+
+SECTIONS_PER_CHAR = local_v["sections"].sum() / local_v["text_chars"].sum()
+BODY_SHARE = local_v["classify_body_chars"].sum() / local_v["text_chars"].sum()
+HEADING_CHARS = local_v["heading_chars"].sum() / local_v["sections"].sum()
+DIFF_PROMPT_CHARS = local_d["diff_prompt_chars"].max()
+
+pd.Series(
+    {
+        "sections per 1,000 characters of bill text": round(SECTIONS_PER_CHAR * 1000, 2),
+        "share of text classification sends (500-char cap)": round(BODY_SHARE, 2),
+        "average heading length (chars)": round(HEADING_CHARS),
+        "largest diff prompt body (chars, 40-section cap)": int(DIFF_PROMPT_CHARS),
+    },
+    name="value",
+).to_frame()
+```
+
+Two of the three bills are H.R. 4366 (the FY2024 omnibus, 118th) at several stages, so these ratios lean toward large appropriations bills.
+
+## Prices
+
+Anthropic list prices per million tokens, from <https://platform.claude.com/docs/en/about-claude/pricing> (as of 2026-11-03). The Batch API halves both prices for requests nobody is waiting on.
+
+```{python}
+PRICES = {  # (input, output) dollars per million tokens
+    "claude-sonnet-4-6": (3.00, 15.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-haiku-5-5": (0.10, 0.50),  # prompts of 100K tokens or fewer
+}
+pd.DataFrame(PRICES, index=["input $/MTok", "output $/MTok"]).T
+```
+
+## Cost per Congress
+
+Each call's cost for one bill, in tokens, then priced:
+
+- **Bill summary**: one per bill with at least 200 characters of text, on its latest version, capped at 25,000 characters.
+- **Diff summary**: one per pair of consecutive versions. Every pair is charged the largest diff prompt measured locally, which is the 40-section cap; small bills send less.
+- **Classification**: every version of every bill. Each version is sized as the bill's latest version, which overstates bills whose earlier versions were shorter (H.R. 4366 grew from 110,000 to 1.25 million characters).
+
+```{python}
+def bill_tokens(chars: int, versions: int, model: str) -> dict[str, tuple[float, float]]:
+    """(input, output) tokens per call type for one bill."""
+    cpt, fixed = CPT[model], FIXED[model]
+    out = {}
+    out["bill summary"] = (
+        (fixed["bill_summary"] + min(chars, 25_000) / cpt, OUT_CHARS["bill_summary"] / cpt)
+        if chars >= 200 else (0.0, 0.0)
+    )
+    pairs = max(versions - 1, 0)
+    out["diff summaries"] = (
+        pairs * (fixed["diff_summary"] + DIFF_PROMPT_CHARS / cpt),
+        pairs * OUT_CHARS["diff_summary"] / cpt,
+    )
+    sections = chars * SECTIONS_PER_CHAR
+    batches = math.ceil(sections / 30) if sections else 0
+    per_version_in = (
+        batches * fixed["classify"]
+        + sections * (FRAME[model] + HEADING_CHARS / cpt)
+        + chars * BODY_SHARE / cpt
+    )
+    out["classification"] = (
+        versions * per_version_in,
+        versions * sections * OUT_CHARS["classify_per_section"] / cpt,
+    )
+    return out
+
+
+def dollars(tokens_in: float, tokens_out: float, model: str, batch: bool = False) -> float:
+    p_in, p_out = PRICES[model]
+    scale = 0.5 if batch else 1.0
+    return scale * (tokens_in * p_in + tokens_out * p_out) / 1e6
+
+
+def congress_costs(bills: pd.DataFrame, scale: float = 1.0) -> pd.DataFrame:
+    rows = []
+    for model in MODELS:
+        totals = {"bill summary": [0.0, 0.0], "diff summaries": [0.0, 0.0], "classification": [0.0, 0.0]}
+        for chars, versions in zip(bills["latestChars"], bills["versions"]):
+            for call, (t_in, t_out) in bill_tokens(int(chars), int(versions), model).items():
+                totals[call][0] += t_in * scale
+                totals[call][1] += t_out * scale
+        row = {"model": model}
+        for call, (t_in, t_out) in totals.items():
+            row[call] = dollars(t_in, t_out, model)
+        row["bill summary, batch"] = dollars(*totals["bill summary"], model, batch=True)
+        row["input Mtok"] = sum(t[0] for t in totals.values()) / 1e6
+        row["output Mtok"] = sum(t[1] for t in totals.values()) / 1e6
+        rows.append(row)
+    return pd.DataFrame(rows).set_index("model")
+
+
+def money_fmt(df: pd.DataFrame):
+    cols = [c for c in df.columns if "Mtok" not in c]
+    return df.style.format({**{c: "${:,.2f}" for c in cols}, "input Mtok": "{:,.1f}", "output Mtok": "{:,.2f}"})
+```
+
+### Money bills (what BillTrax ingests)
+
+```{python}
+for c in (118, 119):
+    print(f"{c}th Congress")
+    display(money_fmt(congress_costs(money[money["congress"] == c])))
+```
+
+### Every bill (if BillTrax ingested all of them)
+
+Scaled up from the random sample: each sampled bill stands for `all bills ÷ 100` bills.
+
+```{python}
+for c in (118, 119):
+    s = pd.DataFrame(samples[c]["sample"])
+    print(f"{c}th Congress: {total_bills[c]:,} bills, {len(s)} sampled")
+    display(money_fmt(congress_costs(s, scale=total_bills[c] / len(s))))
+```
+
+## Cost per use
+
+What one person's click costs, for the calls that run on demand.
+
+```{python}
+H4366 = 1_250_714  # characters in H.R. 4366 (118th) as enrolled, the largest bill measured
+SEARCH_PROMPT_CHARS = 560 + 120  # expandTopic's prompt with a short topic, plus its schema
+rows = []
+for model in MODELS:
+    cpt, fixed = CPT[model], FIXED[model]
+    t = bill_tokens(H4366, 1, model)
+    rows.append({
+        "model": model,
+        "diff summary (one pair)": dollars(fixed["diff_summary"] + DIFF_PROMPT_CHARS / cpt,
+                                           OUT_CHARS["diff_summary"] / cpt, model),
+        "classify H.R. 4366 enrolled": dollars(*t["classification"], model),
+        "topic match (25 sections)": dollars(
+            fixed["topic_match"] + 25 * (FRAME[model] + (HEADING_CHARS + 600) / cpt),
+            12 * OUT_CHARS["topic_match_per_match"] / cpt, model),
+        "search term expansion": dollars(
+            SEARCH_PROMPT_CHARS / cpt, OUT_CHARS["search_terms"] / cpt, model),
+    })
+per_use = pd.DataFrame(rows).set_index("model")
+per_use.style.format("${:,.4f}")
+```
+
+## What is not measured
+
+| Gap | Effect | How to close it |
+|---|---|---|
+| Token counts are assumed unless `data/token-counts.json` exists | input costs could be off by tens of percent | run `count_tokens.py` with a working `ANTHROPIC_API_KEY` (free) |
+| Output tokens are estimates | output is a large share of classification cost | run a handful of real calls and read `usage` (costs money) |
+| Section and diff ratios come from three bills | classification totals scale with them | ingest more bills locally and rerun |
+| The every-bill totals rest on 100 sampled bills per Congress | bill sizes are heavy-tailed, so one omnibus in or out of the sample moves the total a lot | rerun `sample-all-bills.ts` with a larger sample |
+| Every version is sized as the latest version | classification totals are an upper bound | download every version's text in `list-money-bills.ts` |
+| OpenAI and other providers are not priced | — | add their prices and tokenizer ratios to `PRICES` and `CPT` |
+
+## Reproducing
+
+From the repository root, with the BillTrax dev environment:
+
+```bash
+CONGRESS_API_KEY=... npx tsx docs/research/ai-cost/list-money-bills.ts 118 119
+CONGRESS_API_KEY=... npx tsx docs/research/ai-cost/sample-all-bills.ts 100 118 119
+ANTHROPIC_API_KEY=... python docs/research/ai-cost/count_tokens.py <bill text files>
+quarto render docs/research/ai-cost.qmd
+```
+
+`data/local-versions.csv` and `data/local-diffs.csv` were exported from a local BillTrax database holding H.R. 4366 (118th and 119th) and H.R. 8752 (119th).
