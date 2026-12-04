@@ -61,7 +61,13 @@ cp docker-compose.yml.example docker-compose.yml
 
 `.env.example` and `docker-compose.yml.example` are committed templates. Copy each to its local counterpart and customize — **never commit `.env.local` or `docker-compose.yml`** (both are gitignored).
 
-DeltaTrack's diff engine is **vendored** under `submodules/DeltaTrack/` (a copied subset, not a git submodule). Sync from the upstream DeltaTrack repo when the algorithm changes.
+DeltaTrack's diff engine is a Python package, pinned to one commit of [civictechdc/DeltaTrack](https://github.com/civictechdc/DeltaTrack) in `requirements.txt`. The Docker image installs it; outside Docker, install it into a `.venv` in the repo root, which BillTrax finds on its own (or set `DELTATRACK_PYTHON` to any Python that has it):
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
+
+To update DeltaTrack, change the commit hash in `requirements.txt`. The engine produces both the stored sections of XML versions and the diffs between them, so after an update rebuild both (migration 023 shows the queries).
 
 **Windows Docker Desktop:** after copying `docker-compose.yml`, edit the `web` and `diff-worker` bind-mount paths from `.:/app` to your absolute Windows path (e.g. `C:/Users/you/Projects/AgoraDMV/BillTrax:/app`).
 
@@ -210,7 +216,7 @@ For a Linux server running Node directly (e.g. `web2@prod`):
 |---|---|
 | Node.js | 24 LTS |
 | MySQL | 8.4 (or 8.x) |
-| Python 3 | stdlib only — no pip packages needed for diffs |
+| Python 3.12+ | with `requirements.txt` installed (the DeltaTrack engine), in `.venv` or via `DELTATRACK_PYTHON` |
 | Git | For cloning the repo |
 
 ### Install
@@ -326,7 +332,7 @@ BillTrax/
 │   │   ├── poll.ts             Per-bill Congress.gov polling helper
 │   │   ├── members.ts          Member bio queries
 │   │   ├── roll-call-votes.ts  Roll call vote queries
-│   │   ├── section-parser.ts   XML → structured sections
+│   │   ├── section-parser.ts   Version → sections (DeltaTrack engine for XML)
 │   │   ├── section-diff.ts     Section-level diff orchestration
 │   │   ├── python-diff.ts      DeltaTrack subprocess bridge
 │   │   ├── financial.ts        Dollar-amount extraction
@@ -335,14 +341,14 @@ BillTrax/
 ├── migrations/                 Knex migration files (run automatically)
 ├── scripts/
 │   ├── ingest.ts               Bill ingestion CLI
-│   ├── diff_service.py         DeltaTrack diff engine (Python subprocess)
+│   ├── diff_service.py         DeltaTrack bridge: sections and diffs (Python subprocess)
+│   ├── test_diff_service.py    Its tests (run by CI)
 │   ├── backfill-deltatrack.ts  Re-diff existing pairs through DeltaTrack
 │   ├── sync-press-releases.ts  Press release sync CLI
 │   ├── poll-congress.ts        Background version polling (run on cron)
 │   ├── sync-roll-call-votes.ts Roll call vote sync from Congress.gov
 │   └── sync-members.ts         Member bio sync from unitedstates/congress-legislators
-├── submodules/
-│   └── DeltaTrack/             Vendored diff engine (sync from upstream DeltaTrack)
+├── requirements.txt            Python packages: the pinned DeltaTrack engine
 ├── node_backend/               Lightweight fetch/diff service
 ├── docker-compose.yml.example  Dev stack template (copy → docker-compose.yml)
 ├── docker-compose.prod.yml     Production Docker stack
@@ -363,7 +369,7 @@ BillTrax/
 | Database | MySQL 8.4 via `mysql2/promise` |
 | Migrations | Knex (migration runner only) |
 | AI | Vercel AI SDK — provider-agnostic (Anthropic / OpenAI / DeepSeek) |
-| Diff engine | DeltaTrack (Python, vendored copy) via subprocess |
+| Diff engine | DeltaTrack (Python package, pinned in `requirements.txt`) via subprocess |
 | Testing | Vitest (unit) + Playwright (E2E) |
 | Fonts | Fraunces (serif headings) · Inter (sans body) · JetBrains Mono |
 
@@ -377,7 +383,7 @@ BillTrax/
 | **DeltaTrack** | [AgoraDMV/DeltaTrack](https://github.com/AgoraDMV) | Zero-dependency PDF diff tool for Hill staffers |
 | **aCURE** | [folkes.tom/aCURE](https://gitlab.com/folkes.tom/aCURE) | Open-source bill tracking and issues workstream |
 
-The structural diff algorithm powering BillTrax's section compare is vendored from DeltaTrack and runs server-side as a Python subprocess, giving BillTrax access to the same high-quality structural matching while adding persistent storage, background jobs, and LLM integration that DeltaTrack's zero-dependency constraint prohibits.
+The structural diff algorithm powering BillTrax's section compare comes from DeltaTrack (installed as a package) and runs server-side as a Python subprocess, giving BillTrax access to the same high-quality structural matching while adding persistent storage, background jobs, and LLM integration that DeltaTrack's zero-dependency constraint prohibits.
 
 ---
 

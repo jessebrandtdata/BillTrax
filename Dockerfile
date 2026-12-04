@@ -1,9 +1,14 @@
 # ── base ─────────────────────────────────────────────────────────────────────
 # mysql2 is pure JS — no native build tools needed
-# python3 is stdlib-only for DeltaTrack diff engine (no pip needed)
+# The DeltaTrack diff engine is a Python package pinned in requirements.txt,
+# installed into its own venv; DELTATRACK_PYTHON points the app at it.
 FROM node:24-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache python3 curl
+COPY requirements.txt ./
+RUN python3 -m venv /opt/deltatrack \
+ && /opt/deltatrack/bin/pip install --no-cache-dir -r requirements.txt
+ENV DELTATRACK_PYTHON=/opt/deltatrack/bin/python3
 
 # ── deps ─────────────────────────────────────────────────────────────────────
 # Use npm install (not npm ci) so Docker-only workflows can add packages via
@@ -25,17 +30,18 @@ FROM ci AS build
 RUN npm run build
 
 # ── runtime ──────────────────────────────────────────────────────────────────
-# DeltaTrack diff_service.py + vendored Python engine for inline diff requests.
-# Background diffs are primarily handled by diff-worker (ci stage), but the web
-# container may still spawn Python for uncached compare requests.
+# DeltaTrack diff_service.py + the engine's venv for inline diff and section
+# requests. Background diffs are primarily handled by diff-worker (ci stage), but
+# the web container may still spawn Python for uncached compare requests.
 FROM node:24-alpine AS runtime
 WORKDIR /app
 RUN apk add --no-cache python3
+COPY --from=base /opt/deltatrack /opt/deltatrack
+ENV DELTATRACK_PYTHON=/opt/deltatrack/bin/python3
 ENV NODE_ENV=production
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
 COPY --from=build /app/scripts/diff_service.py ./scripts/diff_service.py
-COPY --from=build /app/submodules/DeltaTrack ./submodules/DeltaTrack
 EXPOSE 3000
 CMD ["node", "server.js"]
