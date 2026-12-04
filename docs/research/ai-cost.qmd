@@ -260,6 +260,38 @@ for c in (118, 119):
     display(money_fmt(congress_costs(s, scale=total_bills[c] / len(s))))
 ```
 
+## The estimate already in the code
+
+BillTrax's own figure for the ingest summary is $0.40 per bill on Sonnet 4.6, written in two places:
+
+| Where | Text |
+|---|---|
+| `scripts/ingest.ts`, above the summary call | `// Cost guard: ~$0.40 per bill at Sonnet 4.6 pricing.` |
+| `scripts/discover-money-bills.ts`, printed before `--yes` | `Estimated AI cost: ~$X at Sonnet 4.6 rates.`, where X is bills × 0.40 |
+
+Neither shows how the figure was reached. The prompt cuts bill text at 25,000 characters, so a summary cannot cost much more than the largest prompt below:
+
+```{python}
+CODE_ESTIMATE = 0.40
+model = "claude-sonnet-4-6"
+t_in, t_out = bill_tokens(25_000, 1, model)["bill summary"]
+largest = dollars(t_in, t_out, model)
+p_in, p_out = PRICES[model]
+tokens_for_estimate = (CODE_ESTIMATE * 1e6 - t_out * p_out) / p_in
+pd.Series(
+    {
+        "estimate in the code ($)": CODE_ESTIMATE,
+        "largest summary prompt, this report ($)": round(largest, 4),
+        "ratio": round(CODE_ESTIMATE / largest, 1),
+        "input tokens per summary, this report": round(t_in),
+        "input tokens $0.40 would need": round(tokens_for_estimate),
+    },
+    name="Sonnet 4.6",
+).to_frame()
+```
+
+A comment beside the cut in `src/lib/bill-summaries.ts` (`~25K chars ≈ 6K tokens of body`) agrees with this report's token count, not with $0.40. Neither figure is measured: `bill_summaries` stores each call's real `input_tokens` and `output_tokens`, and a database from the old public server would settle it.
+
 ## Cost per use
 
 What one person's click costs, for the calls that run on demand.
@@ -291,7 +323,7 @@ per_use.style.format("${:,.4f}")
 | Gap | Effect | How to close it |
 |---|---|---|
 | Token counts are assumed unless `data/token-counts.json` exists | input costs could be off by tens of percent | run `count_tokens.py` with a working `ANTHROPIC_API_KEY` (free) |
-| Output tokens are estimates | output is a large share of classification cost | run a handful of real calls and read `usage` (costs money) |
+| Output tokens are estimates | output is a large share of classification cost | run a handful of real calls and read `usage` (costs money), or read `input_tokens`/`output_tokens` from a `bill_summaries` table that has rows |
 | Section and diff ratios come from three bills | classification totals scale with them | ingest more bills locally and rerun |
 | The every-bill totals rest on 100 sampled bills per Congress | bill sizes are heavy-tailed, so one omnibus in or out of the sample moves the total a lot | rerun `sample-all-bills.ts` with a larger sample |
 | Every version is sized as the latest version | classification totals are an upper bound | download every version's text in `list-money-bills.ts` |
