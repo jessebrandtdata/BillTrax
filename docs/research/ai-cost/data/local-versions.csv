@@ -1,0 +1,10 @@
+congress,bill_type,number,version_code,text_chars,sections,classify_body_chars,heading_chars
+118,HR,4366,enrolled-bill,1250714,1354,532225,20575
+118,HR,4366,reported-in-house,109128,193,70403,1748
+118,HR,4366,engrossed-in-house,113679,200,72832,1748
+118,HR,4366,placed-on-calendar-senate,113503,200,72832,1748
+118,HR,4366,engrossed-amendment-senate,584588,685,264478,8835
+118,HR,4366,engrossed-amendment-house,1250831,1351,531906,20575
+119,HR,4366,introduced-in-house,2128,6,1355,71
+119,HR,4366,reported-in-house,2715,6,1355,93
+119,HR,8752,introduced-in-house,79652,8,2312,111
