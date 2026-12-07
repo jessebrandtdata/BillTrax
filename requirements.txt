@@ -1,4 +1,6 @@
 # Python packages for scripts/diff_service.py (the DeltaTrack diff engine).
 # DeltaTrack is pinned to one commit of civictechdc/DeltaTrack develop; to update it,
 # replace the commit hash in the URL below.
-deltatrack @ https://github.com/civictechdc/DeltaTrack/archive/c518d97999ee9c998d008112410d5d87572b0f77.tar.gz
+# c636448 is the commit the spicygov warehouse parses bills with (spicy-regs
+# vendor/README.md), so sections parsed here match its bill_sections exactly.
+deltatrack @ https://github.com/civictechdc/DeltaTrack/archive/c636448ba08d55bba7cb8c884aad0f5ac1ccf2f6.tar.gz
