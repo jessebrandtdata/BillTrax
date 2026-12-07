@@ -7,7 +7,7 @@ import { pool, ensureDb, execute, query, queryOne } from "./db"
 import { importWarehouseBill } from "./warehouse-import"
 import { versionText, type WarehouseBill, type WarehouseSection } from "./warehouse-map"
 
-// Test rows live in a Congress no real bill has (warehouse-db.test.ts uses 999),
+// Test rows live in a Congress no real bill has (warehouse-db.test.ts uses 997, govinfo-pdf-fetch.test.ts 999),
 // and are removed afterwards.
 const TEST_CONGRESS = 998
 

@@ -13,7 +13,7 @@ import {
 import { insertSectionsBatch, type BillSection } from "./section-parser"
 
 // Test rows live in a Congress no real bill has, and are removed afterwards.
-const TEST_CONGRESS = 999
+const TEST_CONGRESS = 997
 
 async function newBill(number: string): Promise<string> {
   return ingestCatalogBill({ congress: TEST_CONGRESS, billType: "HR", number, title: `Test bill ${number}` })
