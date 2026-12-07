@@ -23,6 +23,7 @@
     "catalog:import": "tsx scripts/catalog-import.ts",
     "catalog:verify": "tsx scripts/catalog-import.ts --dry-run",
     "sync:govinfo": "tsx scripts/sync-govinfo.ts",
+    "import:warehouse": "tsx scripts/import-warehouse.ts",
     "repair:sections": "NODE_OPTIONS=--max-old-space-size=6144 tsx scripts/repair-sections.ts",
     "repair:xml": "NODE_OPTIONS=--max-old-space-size=6144 tsx scripts/repair-xml.ts",
     "diff:backfill": "tsx scripts/backfill-deltatrack.ts",

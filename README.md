@@ -158,6 +158,28 @@ The ingest script fetches all available versions of the bill, parses XML into se
 
 To ingest a different bill, find its number on [congress.gov](https://www.congress.gov) and substitute `--congress` and `--bill` accordingly.
 
+#### Bulk import from the spicygov warehouse
+
+To load many bills at once, import them from the [spicygov](https://data.spicygov.ai) bill warehouse, which publishes every bill since the 108th Congress with its text versions already parsed into sections (by the same DeltaTrack version `requirements.txt` pins). No API key is needed.
+
+```bash
+# The joint resolutions of the 119th Congress
+docker compose run --rm web npm run import:warehouse -- --congress 119 --types hjres,sjres
+
+# Everything the warehouse has (108th through 119th Congress)
+docker compose run --rm web npm run import:warehouse
+```
+
+| Flag | Meaning |
+|---|---|
+| `--congress` | One Congress (`119`), a list (`118,119`) or a range (`108-119`). Default `108-119`. |
+| `--types` | Bill types, comma-separated: `hr,s,hjres,sjres,hconres,sconres,hres,sres`. Default all eight. |
+| `--source` | The warehouse to read: its publication URL (default `https://data.spicygov.ai/publication.v2.json`) or a local copy in the same layout. |
+| `--limit` | At most this many bills per Congress. |
+| `--dry-run` | Read and count, write nothing. |
+
+Running it again adds only versions that are new and refreshes each bill's title, stage and latest action. Imported versions carry no XML, so the version compare view diffs them by section text. The section tables for all twelve Congresses are about 1.5 GB of Parquet, read over the network unless `--source` points at a local copy.
+
 ---
 
 ### 5. Explore the features
