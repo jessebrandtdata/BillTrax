@@ -51,17 +51,28 @@ export interface WarehouseBill {
   versions: WarehouseVersion[]
 }
 
+/** Widths of the bills columns a warehouse value can overflow (MySQL runs strict, so an over-long value is an error). */
+const TITLE_MAX = 1000
+const STATUS_MAX = 500
+const SPONSOR_MAX = 255
+
+/** Cuts a string to at most `max` characters, never splitting a surrogate pair. */
+function clip<T extends string | null>(s: T, max: number): T {
+  if (s === null || s.length <= max) return s
+  return Array.from(s).slice(0, max).join("") as T
+}
+
 export function toCatalogBill(b: WarehouseBill): Parameters<typeof ingestCatalogBill>[0] {
   return {
     congress: b.congress,
     billType: b.billType.toUpperCase(),
     number: b.billNumber,
-    title: b.title,
-    shortTitle: b.shortTitle,
+    title: clip(b.title, TITLE_MAX),
+    shortTitle: clip(b.shortTitle, TITLE_MAX),
     chamber: inferChamber(b.billType),
-    sponsor: b.sponsorFullName,
+    sponsor: clip(b.sponsorFullName, SPONSOR_MAX),
     introduced: b.introducedDate,
-    status: b.latestActionText ?? "",
+    status: clip(b.latestActionText ?? "", STATUS_MAX),
     stage: b.stage ?? "introduced",
     moneyBillKind: b.moneyBillKind,
     fiscalYear: b.fiscalYear,

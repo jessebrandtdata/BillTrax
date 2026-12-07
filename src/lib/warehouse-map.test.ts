@@ -50,6 +50,25 @@ describe("toCatalogBill", () => {
   it("keeps the warehouse's stage", () => {
     expect(toCatalogBill(bill({ stage: "calendared" })).stage).toBe("calendared")
   })
+
+  it("cuts title, short title, latest action and sponsor to the bills table's column widths", () => {
+    const row = toCatalogBill(bill({
+      title: "t".repeat(4000),
+      shortTitle: "s".repeat(1200),
+      latestActionText: "a".repeat(4873),
+      sponsorFullName: "p".repeat(300),
+    }))
+    expect(row.title).toHaveLength(1000)
+    expect(row.shortTitle).toHaveLength(1000)
+    expect(row.status).toHaveLength(500)
+    expect(row.sponsor).toHaveLength(255)
+  })
+
+  it("never cuts a character in half", () => {
+    const row = toCatalogBill(bill({ latestActionText: "a".repeat(499) + "😀😀" }))
+    expect(Array.from(row.status!)).toHaveLength(500)
+    expect(row.status!.endsWith("😀")).toBe(true)
+  })
 })
 
 describe("versionText", () => {
