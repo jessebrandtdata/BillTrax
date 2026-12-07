@@ -51,6 +51,8 @@ export type Bill = {
   introduced: string
   status: string
   stage: import("@/lib/stages").StageValue
+  /** For a failed or vetoed bill, the furthest stage it reached before that outcome. */
+  stageReached?: string
   summary: string
   relatedBillId?: string
   previousYearBillId?: string

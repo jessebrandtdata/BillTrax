@@ -28,6 +28,7 @@ function bill(overrides: Partial<WarehouseBill> = {}): WarehouseBill {
     publicLawNumber: null,
     statutesAtLargeCite: null,
     signedDate: null,
+    actionStages: [],
     versions: [],
     ...overrides,
   }
@@ -38,18 +39,30 @@ function sec(overrides: Partial<WarehouseSection>): WarehouseSection {
 }
 
 describe("toCatalogBill", () => {
-  it("uppercases the type, defaults a missing stage, and marks the warehouse as classifier", () => {
+  it("uppercases the type, defaults a missing stage, and marks the warehouse as the source", () => {
     const row = toCatalogBill(bill())
     expect(row.billType).toBe("HJRES")
     expect(row.number).toBe("7")
     expect(row.stage).toBe("introduced")
-    expect(row.classifiedBy).toBe("spicygov")
+    expect(row.source).toBe("spicygov")
     expect(row.chamber).toBe(inferChamber("hjres"))
     expect(row.status).toBe("Referred to the House Committee on the Judiciary.")
   })
 
   it("keeps the warehouse's stage", () => {
     expect(toCatalogBill(bill({ stage: "calendared" })).stage).toBe("calendared")
+  })
+
+  it("credits the warehouse with the money-bill kind only when it states one", () => {
+    expect(toCatalogBill(bill()).classifiedBy).toBeNull()
+    expect(toCatalogBill(bill({ moneyBillKind: "omnibus" })).classifiedBy).toBe("spicygov")
+  })
+
+  it("stores how far a failed or vetoed bill got, from its actions", () => {
+    const actionStages = ["introduced", "committee", "calendared", "failed"]
+    expect(toCatalogBill(bill({ stage: "failed", actionStages })).stageReached).toBe("calendared")
+    expect(toCatalogBill(bill({ stage: "vetoed", actionStages: ["presented", "vetoed"] })).stageReached).toBe("presented")
+    expect(toCatalogBill(bill({ stage: "calendared", actionStages })).stageReached).toBeNull()
   })
 
   it("cuts title, short title, latest action and sponsor to the bills table's column widths", () => {

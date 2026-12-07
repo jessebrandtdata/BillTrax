@@ -8,6 +8,7 @@ function bill(billId: string, sections: number): WarehouseBill {
     sponsorFullName: null, introducedDate: null, latestActionText: null, stage: null, moneyBillKind: null,
     fiscalYear: null, appropriationsSubcommittee: null, publicLawNumber: null, statutesAtLargeCite: null,
     signedDate: null,
+    actionStages: [],
     versions: [{
       versionCode: "ih", label: "Introduced", versionDate: null, kind: null, packageId: null,
       sections: Array.from({ length: sections }, () => ({

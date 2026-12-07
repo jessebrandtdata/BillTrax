@@ -123,8 +123,8 @@ async function ingestBill(
 
   // Pre-fetch: does this bill already exist, and if so what's its current stage?
   const { query: q1 } = await import("@/lib/db")
-  const existingBill = await q1<{ id: string; stage: string; classified_by: string | null }>(
-    "SELECT id, stage, classified_by FROM bills WHERE congress = ? AND bill_type = ? AND number = ?",
+  const existingBill = await q1<{ id: string; stage: string; source: string | null }>(
+    "SELECT id, stage, source FROM bills WHERE congress = ? AND bill_type = ? AND number = ?",
     [metadata.congress, metadata.billType, String(metadata.billNumber)]
   )
   const oldStage = existingBill[0]?.stage ?? null
@@ -167,7 +167,7 @@ async function ingestBill(
       title: metadata.title,
       displayNumber: metadata.displayNumber,
     })
-  } else if (oldStage && oldStage !== newStage && !isWarehouseBill(existingBill[0].classified_by)) {
+  } else if (oldStage && oldStage !== newStage && !isWarehouseBill(existingBill[0].source)) {
     await recordEvent(billId, "stage_changed", {
       fromStage: oldStage,
       toStage: newStage,

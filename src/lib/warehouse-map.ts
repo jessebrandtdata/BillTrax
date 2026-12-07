@@ -6,13 +6,14 @@
 import type { ingestCatalogBill } from "./bills"
 import type { BillSection } from "./section-parser"
 import { inferChamber } from "./congress-api"
+import { furthestStage, OUTCOME_STAGES } from "./stages"
 
-/** Value of bills.classified_by for bills the warehouse import wrote. */
-export const WAREHOUSE_CLASSIFIER = "spicygov"
+/** Value of bills.source for bills the warehouse import wrote. */
+export const WAREHOUSE_SOURCE = "spicygov"
 
-/** True for a bill the warehouse import wrote: its stage comes from the warehouse, not from a guess at its latest action. */
-export function isWarehouseBill(classifiedBy: string | null | undefined): boolean {
-  return classifiedBy === WAREHOUSE_CLASSIFIER
+/** True for a bill the warehouse import wrote (by its bills.source): its stage comes from the warehouse, not from a guess at its latest action. */
+export function isWarehouseBill(source: string | null | undefined): boolean {
+  return source === WAREHOUSE_SOURCE
 }
 
 /** One bill_sections row with a body, in warehouse order. */
@@ -53,6 +54,8 @@ export interface WarehouseBill {
   publicLawNumber: string | null
   statutesAtLargeCite: string | null
   signedDate: string | null
+  /** For a failed or vetoed bill, the stage of each of its actions (bill_actions.stage); empty otherwise. */
+  actionStages: string[]
   versions: WarehouseVersion[]
 }
 
@@ -82,7 +85,10 @@ export function toCatalogBill(b: WarehouseBill): Parameters<typeof ingestCatalog
     moneyBillKind: b.moneyBillKind,
     fiscalYear: b.fiscalYear,
     appropriationsSubcommittee: b.appropriationsSubcommittee,
-    classifiedBy: WAREHOUSE_CLASSIFIER,
+    // The warehouse classified the money-bill kind; credit it only where it states one.
+    classifiedBy: b.moneyBillKind ? WAREHOUSE_SOURCE : null,
+    source: WAREHOUSE_SOURCE,
+    stageReached: OUTCOME_STAGES.some((o) => o.key === b.stage) ? furthestStage(b.actionStages) : null,
     publicLawNumber: b.publicLawNumber,
     signedDate: b.signedDate,
     statutesAtLargeCite: b.statutesAtLargeCite,

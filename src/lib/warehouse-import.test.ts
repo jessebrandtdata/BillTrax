@@ -40,6 +40,7 @@ function bill(stage: string): WarehouseBill {
     publicLawNumber: null,
     statutesAtLargeCite: null,
     signedDate: null,
+    actionStages: [],
     versions: [
       {
         versionCode: "ih", label: "Introduced in House", versionDate: "2025-01-03",
@@ -83,10 +84,10 @@ describe("importWarehouseBill", () => {
     const result = await importWarehouseBill(b)
 
     expect(result).toMatchObject({ versionsAdded: 2, versionsSkipped: 0, sectionsAdded: 6 })
-    const row = await queryOne<{ stage: string; classified_by: string }>(
-      "SELECT stage, classified_by FROM bills WHERE id = ?", [result.billId]
+    const row = await queryOne<{ stage: string; source: string }>(
+      "SELECT stage, source FROM bills WHERE id = ?", [result.billId]
     )
-    expect(row).toEqual({ stage: "calendared", classified_by: "spicygov" })
+    expect(row).toEqual({ stage: "calendared", source: "spicygov" })
 
     const versions = await query<{ version_code: string; source: string; xml: string | null; text: string; congress_url: string | null }>(
       "SELECT version_code, source, xml, text, congress_url FROM bill_versions WHERE bill_id = ? ORDER BY version_code",

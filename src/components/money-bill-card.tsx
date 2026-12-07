@@ -11,6 +11,7 @@ export interface MoneyBillCardProps {
   chamber: string
   bill_type: string
   stage: string
+  stage_reached?: string | null
   money_bill_kind: MoneyBillKind | null
   introduced: string | null
 }
@@ -39,7 +40,7 @@ export function MoneyBillCard({ bill, showKind = false }: { bill: MoneyBillCardP
         </div>
       </div>
       <div className="mt-3">
-        <BillProgress stage={bill.stage} size="sm" showLabels={false} />
+        <BillProgress billType={bill.bill_type} stage={bill.stage} stageReached={bill.stage_reached} size="sm" showLabels={false} />
       </div>
     </Link>
   )

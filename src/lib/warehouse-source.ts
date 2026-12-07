@@ -13,10 +13,11 @@ import type { WarehouseBill, WarehouseSection, WarehouseVersion } from "./wareho
 export const DEFAULT_POINTER_URL = "https://data.spicygov.ai/publication.v2.json"
 const FAMILY = "bill-family"
 
-/** Where the three tables the import reads live, as paths or URLs. */
+/** Where the tables the import reads live, as paths or URLs. */
 export interface WarehouseLayout {
   congressBills: string
   billVersions: string
+  billActions: string
   sectionsFor(congress: number): string[]
   remote: boolean
 }
@@ -66,6 +67,7 @@ export async function resolveSource(source?: string): Promise<WarehouseLayout> {
     return {
       congressBills: `${base}/congress_bills.parquet`,
       billVersions: `${base}/bill_versions.parquet`,
+      billActions: `${base}/bill_actions.parquet`,
       sectionsFor: (congress) =>
         keys.filter((k) => k.startsWith(`bill_sections/congress=${congress}/`)).map((k) => `${base}/${k}`),
       remote: true,
@@ -83,6 +85,7 @@ export async function resolveSource(source?: string): Promise<WarehouseLayout> {
   return {
     congressBills: join(dir, "congress_bills.parquet"),
     billVersions: join(dir, "bill_versions.parquet"),
+    billActions: join(dir, "bill_actions.parquet"),
     sectionsFor: (congress) => [join(dir, "bill_sections", `congress=${congress}`, "*.parquet")],
     remote: false,
   }
@@ -157,6 +160,15 @@ export async function* readCongress(
       bills.set(String(row.bill_id), row)
     }
     if (bills.size === 0) return
+    // A failed or vetoed bill's action stages show how far it got before the outcome.
+    const actionStages = new Map<string, string[]>()
+    for (const row of (await conn.runAndReadAll(`
+      SELECT bill_id, list(DISTINCT stage) AS stages
+      FROM ${parquet(layout.billActions)}
+      WHERE bill_id IN (SELECT bill_id FROM wb WHERE stage IN ('failed', 'vetoed')) AND stage IS NOT NULL
+      GROUP BY bill_id`)).getRowObjectsJS()) {
+      actionStages.set(String(row.bill_id), (row.stages as unknown[]).map(String))
+    }
     const versions = new Map<string, Record<string, unknown>>()
     for (const row of (await conn.runAndReadAll(
       "SELECT * FROM wv WHERE bill_id IN (SELECT bill_id FROM wb)"
@@ -185,7 +197,7 @@ export async function* readCongress(
           current = null
         }
         if (!current) {
-          current = toBill(bills.get(billId)!)
+          current = toBill(bills.get(billId)!, actionStages.get(billId) ?? [])
           currentPrinting = ""
         }
         const printing = String(r.printing_id)
@@ -216,7 +228,7 @@ function str(v: unknown): string | null {
   return v === null || v === undefined ? null : String(v)
 }
 
-function toBill(r: Record<string, unknown>): WarehouseBill {
+function toBill(r: Record<string, unknown>, actionStages: string[]): WarehouseBill {
   return {
     billId: String(r.bill_id),
     congress: Number(r.congress),
@@ -234,6 +246,7 @@ function toBill(r: Record<string, unknown>): WarehouseBill {
     publicLawNumber: str(r.public_law_number),
     statutesAtLargeCite: str(r.statutes_at_large_cite),
     signedDate: str(r.signed_date),
+    actionStages,
     versions: [],
   }
 }
