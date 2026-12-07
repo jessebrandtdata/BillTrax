@@ -8,8 +8,8 @@
  *   docker compose run --rm web npm run poll:congress -- --congress 119 --max 10
  */
 
-import { ensureDb, pool, execute } from "@/lib/db"
-import { listBillsForStageRefresh } from "@/lib/bills"
+import { ensureDb, pool, query, execute } from "@/lib/db"
+import { isWarehouseBill } from "@/lib/warehouse-map"
 import { pollBillForNewVersions } from "@/lib/poll"
 import { queueVersionAlerts } from "@/lib/notifications"
 import { fetchBillMetadata, inferStageFromAction } from "@/lib/congress-api"
@@ -36,7 +36,11 @@ async function main() {
 
   await ensureDb()
 
-  let bills = await listBillsForStageRefresh(congress)
+  type BillRef = { id: string; number: string; bill_type: string; stage: string; classified_by: string | null }
+  let bills = await query<BillRef>(
+    "SELECT id, number, bill_type, stage, classified_by FROM bills WHERE congress = ? ORDER BY created_at ASC",
+    [congress]
+  )
 
   if (max) bills = bills.slice(0, max)
 
@@ -62,7 +66,8 @@ async function main() {
       }
 
       // Refresh stage by re-fetching metadata; emit stage_changed if it moved.
-      try {
+      // A warehouse bill's stage comes from the warehouse; the next import refreshes it.
+      if (!isWarehouseBill(bill.classified_by)) try {
         const metadata = await fetchBillMetadata(congress, bill.bill_type, bill.number)
         const newStage = inferStageFromAction(metadata.status)
         if (newStage !== bill.stage) {

@@ -10,6 +10,11 @@ import { inferChamber } from "./congress-api"
 /** Value of bills.classified_by for bills the warehouse import wrote. */
 export const WAREHOUSE_CLASSIFIER = "spicygov"
 
+/** True for a bill the warehouse import wrote: its stage comes from the warehouse, not from a guess at its latest action. */
+export function isWarehouseBill(classifiedBy: string | null | undefined): boolean {
+  return classifiedBy === WAREHOUSE_CLASSIFIER
+}
+
 /** One bill_sections row with a body, in warehouse order. */
 export interface WarehouseSection {
   matchPath: string[]

@@ -19,6 +19,7 @@ import { ensureDb, pool, query } from "@/lib/db"
 import { ingestCatalogBill, addVersionToCatalogBill } from "@/lib/bills"
 import { inferChamber, inferStageFromAction, formatBillNumber } from "@/lib/congress-api"
 import { getOrExtractSections } from "@/lib/section-parser"
+import { isWarehouseBill } from "@/lib/warehouse-map"
 import { enqueueDiffJob } from "@/lib/diff-queue"
 import { generateBillSummary } from "@/lib/bill-summaries"
 import { recordEvent } from "@/lib/public-activity"
@@ -300,8 +301,8 @@ async function ingestFromBillstatus(
     fromArmedServicesCommittee: fromArmedServices,
   })
 
-  const existing = await query<{ id: string; stage: string }>(
-    "SELECT id, stage FROM bills WHERE congress = ? AND bill_type = ? AND number = ?",
+  const existing = await query<{ id: string; stage: string; classified_by: string | null }>(
+    "SELECT id, stage, classified_by FROM bills WHERE congress = ? AND bill_type = ? AND number = ?",
     [congress, type, num]
   )
   const oldStage = existing[0]?.stage ?? null
@@ -333,7 +334,7 @@ async function ingestFromBillstatus(
       title: metadata.title,
       displayNumber: metadata.displayNumber,
     })
-  } else if (oldStage && oldStage !== newStage) {
+  } else if (oldStage && oldStage !== newStage && !isWarehouseBill(existing[0].classified_by)) {
     await recordEvent(billId, "stage_changed", {
       fromStage: oldStage,
       toStage: newStage,

@@ -125,3 +125,34 @@ describe("listBillsForStageRefresh", () => {
     expect(all).not.toContain(imported)
   })
 })
+
+describe("ingestCatalogBill on a warehouse bill", () => {
+  it("keeps the warehouse's stage and marker when another source upserts it", async () => {
+    const id = await ingestCatalogBill({
+      congress: TEST_CONGRESS, billType: "HR", number: "7", title: "W", stage: "calendared", classifiedBy: "spicygov",
+    })
+    await ingestCatalogBill({
+      congress: TEST_CONGRESS, billType: "HR", number: "7", title: "W2", stage: "other_chamber",
+      status: "Referred to the Committee", classifiedBy: "auto",
+    })
+
+    const row = await queryOne<{ stage: string; classified_by: string; title: string; status: string }>(
+      "SELECT stage, classified_by, title, status FROM bills WHERE id = ?", [id]
+    )
+    expect(row).toEqual({ stage: "calendared", classified_by: "spicygov", title: "W2", status: "Referred to the Committee" })
+  })
+
+  it("still takes a new stage from a later warehouse import, and from any source on other bills", async () => {
+    const w = await ingestCatalogBill({
+      congress: TEST_CONGRESS, billType: "HR", number: "8", title: "W", stage: "calendared", classifiedBy: "spicygov",
+    })
+    await ingestCatalogBill({
+      congress: TEST_CONGRESS, billType: "HR", number: "8", title: "W", stage: "passed_chamber", classifiedBy: "spicygov",
+    })
+    const plain = await ingestCatalogBill({ congress: TEST_CONGRESS, billType: "HR", number: "9", title: "P", stage: "introduced" })
+    await ingestCatalogBill({ congress: TEST_CONGRESS, billType: "HR", number: "9", title: "P", stage: "committee" })
+
+    expect((await queryOne<{ stage: string }>("SELECT stage FROM bills WHERE id = ?", [w]))?.stage).toBe("passed_chamber")
+    expect((await queryOne<{ stage: string }>("SELECT stage FROM bills WHERE id = ?", [plain]))?.stage).toBe("committee")
+  })
+})

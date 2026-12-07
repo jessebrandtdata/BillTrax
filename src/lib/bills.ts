@@ -596,11 +596,13 @@ export async function ingestCatalogBill(data: {
        sponsor     = COALESCE(VALUES(sponsor), sponsor),
        introduced  = COALESCE(VALUES(introduced), introduced),
        status      = VALUES(status),
-       stage       = VALUES(stage),
+       -- A bill the warehouse import wrote keeps the warehouse's stage (and its
+       -- marker, below) until the next import; other sources only guess the stage.
+       stage       = IF(classified_by <=> ? AND NOT (VALUES(classified_by) <=> ?), stage, VALUES(stage)),
        money_bill_kind             = COALESCE(VALUES(money_bill_kind), money_bill_kind),
        fiscal_year                 = COALESCE(VALUES(fiscal_year), fiscal_year),
        appropriations_subcommittee = COALESCE(VALUES(appropriations_subcommittee), appropriations_subcommittee),
-       classified_by               = COALESCE(VALUES(classified_by), classified_by),
+       classified_by               = IF(classified_by <=> ?, classified_by, COALESCE(VALUES(classified_by), classified_by)),
        classified_at               = COALESCE(VALUES(classified_at), classified_at),
        public_law_number           = COALESCE(VALUES(public_law_number), public_law_number),
        signed_date                 = COALESCE(VALUES(signed_date), signed_date),
@@ -627,6 +629,9 @@ export async function ingestCatalogBill(data: {
       data.signedDate ?? null,
       data.statutesAtLargeCite ?? null,
       now,
+      WAREHOUSE_CLASSIFIER,
+      WAREHOUSE_CLASSIFIER,
+      WAREHOUSE_CLASSIFIER,
     ]
   )
 

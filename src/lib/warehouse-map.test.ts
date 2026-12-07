@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest"
 import {
+  isWarehouseBill,
   toCatalogBill,
   versionText,
   govinfoDetailsUrl,
@@ -96,5 +97,14 @@ describe("toBillSections", () => {
 describe("govinfoDetailsUrl", () => {
   it("links the package's details page", () => {
     expect(govinfoDetailsUrl("BILLS-119hr4366rh")).toBe("https://www.govinfo.gov/app/details/BILLS-119hr4366rh")
+  })
+})
+
+describe("isWarehouseBill", () => {
+  it("is true only for the warehouse import's marker", () => {
+    expect(isWarehouseBill("spicygov")).toBe(true)
+    expect(isWarehouseBill("auto")).toBe(false)
+    expect(isWarehouseBill(null)).toBe(false)
+    expect(isWarehouseBill(undefined)).toBe(false)
   })
 })
