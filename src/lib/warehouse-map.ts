@@ -90,22 +90,25 @@ export function toCatalogBill(b: WarehouseBill): Parameters<typeof ingestCatalog
 }
 
 /**
- * A version's full text from its sections: each section's number and heading on
- * a line of their own (when it has either), then its display text (body when
- * there is none), with a blank line between sections.
+ * A version's full text from its rows: each row's number and heading on a line
+ * of their own (when it has either), then its display text (body when there is
+ * none), with a blank line between rows. A heading-only row (a section whose
+ * text sits in its subsections) contributes just its heading line.
  */
 export function versionText(sections: WarehouseSection[]): string {
   return sections
     .map((s) => {
       const header = [s.sectionNumber, s.heading].filter(Boolean).join(". ")
       const text = s.displayText || s.body
-      return header ? `${header}\n${text}` : text
+      return header && text ? `${header}\n${text}` : header || text
     })
+    .filter(Boolean)
     .join("\n\n")
 }
 
+/** The rows BillTrax stores in bill_sections: those with a body (heading-only rows only head the text). */
 export function toBillSections(sections: WarehouseSection[]): BillSection[] {
-  return sections.map((s) => ({
+  return sections.filter((s) => s.body !== "").map((s) => ({
     matchPath: s.matchPath,
     displayPath: s.displayPath,
     tag: "section",

@@ -108,3 +108,18 @@ describe("isWarehouseBill", () => {
     expect(isWarehouseBill(undefined)).toBe(false)
   })
 })
+
+describe("heading-only rows", () => {
+  const rows = [
+    sec({ sectionNumber: "Sec. 202", heading: "Application assistance", body: "", displayText: "" }),
+    sec({ sectionNumber: "(a)", heading: "In general", body: "The Director shall…", displayText: "The Director shall…" }),
+  ]
+
+  it("head the version text without an empty line of their own", () => {
+    expect(versionText(rows)).toBe("Sec. 202. Application assistance\n\n(a). In general\nThe Director shall…")
+  })
+
+  it("are not stored as sections", () => {
+    expect(toBillSections(rows).map((s) => s.heading)).toEqual(["In general"])
+  })
+})

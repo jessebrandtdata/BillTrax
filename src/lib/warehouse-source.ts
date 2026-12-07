@@ -6,6 +6,7 @@
  */
 import { existsSync, readFileSync } from "fs"
 import { join } from "path"
+import { tmpdir } from "os"
 import { DuckDBInstance, type DuckDBConnection } from "@duckdb/node-api"
 import type { WarehouseBill, WarehouseSection, WarehouseVersion } from "./warehouse-map"
 
@@ -89,8 +90,16 @@ export async function resolveSource(source?: string): Promise<WarehouseLayout> {
 
 let instance: DuckDBInstance | null = null
 
+/**
+ * DuckDB settings: a memory cap, and a spill directory under the system temp
+ * directory (DuckDB's default is ".tmp" in the working directory, the repo).
+ */
+export function duckdbConfig(): { memory_limit: string; temp_directory: string } {
+  return { memory_limit: "1GB", temp_directory: join(tmpdir(), "billtrax-duckdb") }
+}
+
 async function connect(): Promise<DuckDBConnection> {
-  instance ??= await DuckDBInstance.create(":memory:", { memory_limit: "1GB" })
+  instance ??= await DuckDBInstance.create(":memory:", duckdbConfig())
   return instance.connect()
 }
 
@@ -112,7 +121,9 @@ function parquet(files: string | string[]): string {
 /**
  * Yield the importable bills of one Congress: bills with at least one version
  * that has a body and is not the public-law printing, each with those versions
- * and their non-empty sections in warehouse order. `limit` counts bills.
+ * and their rows in warehouse order. A version's rows are its sections with a
+ * body plus its heading-only rows (sections whose text sits in subsections);
+ * a version with no row that has a body is left out. `limit` counts bills.
  */
 export async function* readCongress(
   layout: WarehouseLayout,
@@ -158,7 +169,8 @@ export async function* readCongress(
              s.body, s.display_text
       FROM ${parquet(sectionFiles)} s
       JOIN wv USING (bill_id, printing_id)
-      WHERE s.bill_id IN (SELECT bill_id FROM wb) AND s.body <> ''
+      WHERE s.bill_id IN (SELECT bill_id FROM wb)
+        AND (s.body <> '' OR s.heading <> '' OR s.section_number <> '' OR s.display_text <> '')
       ORDER BY s.bill_id, wv.version_date, s.printing_id, s.seq`)
 
     let current: WarehouseBill | null = null
@@ -168,7 +180,8 @@ export async function* readCongress(
       for (const r of rows) {
         const billId = String(r.bill_id)
         if (current && current.billId !== billId) {
-          yield current
+          const done = withBodies(current)
+          if (done) yield done
           current = null
         }
         if (!current) {
@@ -184,12 +197,19 @@ export async function* readCongress(
         currentVersion!.sections.push(toSection(r))
       }
     }
-    if (current) yield current
+    const last = current && withBodies(current)
+    if (last) yield last
   } catch (err) {
     throw layout.remote ? remoteError("a warehouse table", err) : err
   } finally {
     conn.closeSync()
   }
+}
+
+/** The bill with only its versions that have a row with a body; null when none has. */
+function withBodies(b: WarehouseBill): WarehouseBill | null {
+  const versions = b.versions.filter((v) => v.sections.some((s) => s.body !== ""))
+  return versions.length ? { ...b, versions } : null
 }
 
 function str(v: unknown): string | null {

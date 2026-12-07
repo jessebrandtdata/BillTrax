@@ -108,7 +108,7 @@ export async function importBills(
     t.bills++
     if (dryRun) {
       t.added += bill.versions.length
-      t.sections += bill.versions.reduce((n, v) => n + v.sections.length, 0)
+      t.sections += bill.versions.reduce((n, v) => n + v.sections.filter((s) => s.body !== "").length, 0)
       continue
     }
     try {

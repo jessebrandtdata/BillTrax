@@ -36,9 +36,11 @@ describe("importBills", () => {
     expect(console.error).toHaveBeenCalledWith(expect.stringContaining("119-hr-2"))
   })
 
-  it("counts without importing on a dry run", async () => {
+  it("counts without importing on a dry run, leaving out heading-only rows", async () => {
     const importOne = vi.fn()
-    const t = await importBills(stream(bill("119-hr-1", 3)), true, importOne)
+    const b = bill("119-hr-1", 4)
+    b.versions[0].sections[0].body = ""
+    const t = await importBills(stream(b), true, importOne)
     expect(importOne).not.toHaveBeenCalled()
     expect(t).toEqual({ bills: 1, added: 1, skipped: 0, sections: 3, failed: [] })
   })
