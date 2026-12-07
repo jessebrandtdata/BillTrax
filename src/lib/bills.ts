@@ -3,6 +3,7 @@ import type { Bill, BillType, Amendment } from "@/types"
 import type { StageValue } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
 import { classifyVersionKind, type VersionKind } from "@/lib/version-kind"
+import { WAREHOUSE_CLASSIFIER } from "@/lib/warehouse-map"
 
 export interface BillRow {
   id: string
@@ -970,4 +971,35 @@ export async function setRelatedBill(billId: string, relatedBillId: string): Pro
 
 export async function setPrevYearBill(billId: string, prevYearBillId: string): Promise<void> {
   await execute("UPDATE bills SET prev_year_bill_id = ? WHERE id = ?", [prevYearBillId, billId])
+}
+
+/**
+ * Versions whose sections can be parsed again from their own text. Versions the
+ * warehouse import wrote (govinfo, no XML) are left out: their sections came
+ * from the warehouse and re-parsing the plain text would replace them.
+ */
+export async function listReextractableVersionIds(): Promise<string[]> {
+  const rows = await query<{ id: string }>(
+    `SELECT id FROM bill_versions
+      WHERE NOT (source = 'govinfo' AND (xml IS NULL OR TRIM(xml) = ''))
+      ORDER BY created_at ASC`
+  )
+  return rows.map((r) => r.id)
+}
+
+/**
+ * Bills whose stage scripts refresh from Congress.gov, optionally one Congress.
+ * Bills the warehouse import classified are left out: their stage comes from
+ * the warehouse, and the next import refreshes it.
+ */
+export async function listBillsForStageRefresh(
+  congress?: number
+): Promise<{ id: string; congress: number; bill_type: string; number: string; stage: string }[]> {
+  const where = congress !== undefined ? "AND congress = ?" : ""
+  return query(
+    `SELECT id, congress, bill_type, number, stage FROM bills
+      WHERE (classified_by IS NULL OR classified_by <> ?) ${where}
+      ORDER BY created_at ASC`,
+    congress !== undefined ? [WAREHOUSE_CLASSIFIER, congress] : [WAREHOUSE_CLASSIFIER]
+  )
 }

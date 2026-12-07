@@ -4,7 +4,12 @@
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest"
 import { pool, ensureDb, execute, query, queryOne } from "./db"
-import { ingestCatalogBill, addVersionToCatalogBill } from "./bills"
+import {
+  ingestCatalogBill,
+  addVersionToCatalogBill,
+  listReextractableVersionIds,
+  listBillsForStageRefresh,
+} from "./bills"
 import { insertSectionsBatch, type BillSection } from "./section-parser"
 
 // Test rows live in a Congress no real bill has, and are removed afterwards.
@@ -84,5 +89,39 @@ describe("insertSectionsBatch", () => {
     expect(rows[0].match_path).toBe("a > b")
     expect(rows[0].display_path).toBe("A > B")
     expect(rows[1200].body).toBe("Body 1200")
+  })
+})
+
+describe("listReextractableVersionIds", () => {
+  it("leaves out govinfo versions that have no XML", async () => {
+    const billId = await newBill("4")
+    const imported = await addVersionToCatalogBill({
+      billId, versionCode: "ih", label: "Introduced", text: "t", xml: null, source: "govinfo",
+    })
+    const fromCongress = await addVersionToCatalogBill({
+      billId, versionCode: "rh", label: "Reported", text: "t", xml: "<bill/>", source: "congress",
+    })
+
+    const ids = await listReextractableVersionIds()
+
+    expect(ids).toContain(fromCongress)
+    expect(ids).not.toContain(imported)
+  })
+})
+
+describe("listBillsForStageRefresh", () => {
+  it("leaves out bills the warehouse import classified", async () => {
+    const plain = await newBill("5")
+    const imported = await ingestCatalogBill({
+      congress: TEST_CONGRESS, billType: "HR", number: "6", title: "Imported", classifiedBy: "spicygov",
+    })
+
+    const ids = (await listBillsForStageRefresh(TEST_CONGRESS)).map((b) => b.id)
+    const all = (await listBillsForStageRefresh()).map((b) => b.id)
+
+    expect(ids).toContain(plain)
+    expect(ids).not.toContain(imported)
+    expect(all).toContain(plain)
+    expect(all).not.toContain(imported)
   })
 })

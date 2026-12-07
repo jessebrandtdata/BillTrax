@@ -13,6 +13,8 @@ import {
   ingestCatalogBill,
   addVersionToCatalogBill,
   saveAmendments,
+  listBillsForStageRefresh,
+  listReextractableVersionIds,
 } from "@/lib/bills"
 import {
   fetchBillVersions,
@@ -349,18 +351,8 @@ const APPROPRIATIONS_BILLS: Record<number, { type: string; number: string }[]> =
 // Restage all bills: re-fetch metadata only and update stage/status. Cheap.
 // ---------------------------------------------------------------------------
 async function restageAllBills(congress: number | null): Promise<void> {
-  const { query, execute } = await import("@/lib/db")
-  const where = congress ? "WHERE congress = ?" : ""
-  const params = congress ? [congress] : []
-  const bills = await query<{
-    id: string
-    congress: number
-    bill_type: string
-    number: string
-  }>(
-    `SELECT id, congress, bill_type, number FROM bills ${where} ORDER BY created_at ASC`,
-    params
-  )
+  const { execute } = await import("@/lib/db")
+  const bills = await listBillsForStageRefresh(congress ?? undefined)
   console.log(`Restage: ${bills.length} bills`)
 
   let updated = 0
@@ -390,18 +382,16 @@ async function restageAllBills(congress: number | null): Promise<void> {
 // Reextract sections for all existing versions
 // ---------------------------------------------------------------------------
 async function reextractAll(): Promise<void> {
-  const { query, execute } = await import("@/lib/db")
-  const versions = await query<{ id: string }>(
-    "SELECT id FROM bill_versions ORDER BY created_at ASC"
-  )
-  console.log(`Reextract: ${versions.length} versions`)
-  for (const v of versions) {
-    await execute("DELETE FROM bill_sections WHERE version_id = ?", [v.id])
+  const { execute } = await import("@/lib/db")
+  const versionIds = await listReextractableVersionIds()
+  console.log(`Reextract: ${versionIds.length} versions`)
+  for (const id of versionIds) {
+    await execute("DELETE FROM bill_sections WHERE version_id = ?", [id])
     try {
-      const sections = await getOrExtractSections(v.id)
-      console.log(`  version=${v.id} sections=${sections.length}`)
+      const sections = await getOrExtractSections(id)
+      console.log(`  version=${id} sections=${sections.length}`)
     } catch (err) {
-      console.warn(`  version=${v.id} failed: ${err instanceof Error ? err.message : String(err)}`)
+      console.warn(`  version=${id} failed: ${err instanceof Error ? err.message : String(err)}`)
     }
   }
 }
