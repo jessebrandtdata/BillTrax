@@ -13,7 +13,7 @@ import { getNotesForUser } from "@/lib/notes"
 import { getInterestAreasForUser } from "@/lib/interest-areas"
 import { getActivityFeed, getTopicAlerts } from "@/lib/activity"
 import { formatDate } from "@/lib/mock-data"
-import { STAGES } from "@/lib/stages"
+import { stageLabel } from "@/lib/stages"
 import { InterestAreaPanel } from "./InterestAreaPanel"
 import type { Bill } from "@/types"
 
@@ -209,7 +209,8 @@ function SectionHeading({
 }
 
 function BillCard({ bill }: { bill: Bill }) {
-  const stageLabel = STAGES.find((s) => s.key === bill.stage)?.label ?? bill.status
+  // stageLabel returns the raw value for a stage it does not know; show the status then.
+  const stageText = stageLabel(bill.stage) === bill.stage ? bill.status : stageLabel(bill.stage)
   return (
     <Link
       href={`/dashboard/bills/${bill.id}`}
@@ -230,7 +231,7 @@ function BillCard({ bill }: { bill: Bill }) {
                   : "border-border"
               }`}
             >
-              {stageLabel}
+              {stageText}
             </Badge>
             {bill.versions.length > 1 && (
               <Badge className="border-transparent bg-gold/20 text-[10px] uppercase tracking-wider text-gold-foreground hover:bg-gold/20">

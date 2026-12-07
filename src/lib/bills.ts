@@ -1,6 +1,6 @@
 import { query, queryOne, execute } from "./db"
 import type { Bill, BillType, Amendment } from "@/types"
-import type { BillStage } from "@/lib/stages"
+import type { StageValue } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
 import { classifyVersionKind } from "@/lib/version-kind"
 
@@ -99,7 +99,7 @@ function rowsToBill(row: BillRow, versions: VersionRow[]): Bill {
     sponsor: row.sponsor ?? "Unknown",
     introduced: row.introduced ?? today,
     status: row.status,
-    stage: row.stage as BillStage,
+    stage: row.stage as StageValue,
     summary: row.summary ?? "",
     relatedBillId: row.related_bill_id ?? undefined,
     previousYearBillId: row.prev_year_bill_id ?? undefined,

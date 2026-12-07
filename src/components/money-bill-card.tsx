@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { BillProgress } from "@/components/bill-progress"
-import type { BillStage } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
 import { MONEY_BILL_KIND_LABELS } from "@/lib/money-bills"
 
@@ -40,7 +39,7 @@ export function MoneyBillCard({ bill, showKind = false }: { bill: MoneyBillCardP
         </div>
       </div>
       <div className="mt-3">
-        <BillProgress stage={bill.stage as BillStage} size="sm" showLabels={false} />
+        <BillProgress stage={bill.stage} size="sm" showLabels={false} />
       </div>
     </Link>
   )

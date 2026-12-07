@@ -21,7 +21,7 @@ import { diffWords } from "@/lib/diff"
 import { formatDate } from "@/lib/utils"
 import { SectionDiffEmbed } from "./SectionDiffEmbed"
 import type { Bill, BillVersion, TopicTag, PressRelease, SectionClassification } from "@/types"
-import { stageIndex } from "@/lib/stages"
+import { ladderPosition } from "@/lib/stages"
 import { VERSION_KIND_WARNINGS } from "@/lib/version-kind"
 import { pairTypeFor } from "@/lib/pair-type"
 
@@ -1293,7 +1293,9 @@ export function BillDetailClient({
 }
 
 function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[] }) {
-  const currentIdx = stageIndex(bill.stage)
+  const { index: ladderIdx, outcome } = ladderPosition(bill.stage)
+  // An outcome (failed, vetoed) is not a rung: no step is done or active.
+  const currentIdx = outcome ? -1 : ladderIdx
 
   // Map stage keys to version labels that match by name heuristic
   const stageVersions: Record<string, BillVersion | undefined> = {}
@@ -1312,9 +1314,12 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
   const LIFECYCLE_STAGES = [
     { key: "introduced", label: "Introduced", desc: "Bill filed and referred to committee" },
     { key: "committee", label: "In Committee", desc: "Subcommittee markup and full committee vote" },
+    { key: "calendared", label: "On Calendar", desc: "Placed on its own chamber's calendar, awaiting floor time" },
     { key: "passed_chamber", label: "Passed Chamber", desc: "Floor vote in originating chamber" },
     { key: "other_chamber", label: "Other Chamber", desc: "Referred to and acted on by second chamber" },
+    { key: "passed_both", label: "Passed Both Chambers", desc: "Both chambers passed it, not yet in one text" },
     { key: "conference", label: "Conference", desc: "Bicameral negotiation to reconcile differences" },
+    { key: "cleared", label: "Cleared Congress", desc: "Both chambers agreed to one text" },
     { key: "presented", label: "Presented", desc: "Enrolled bill presented to the President" },
     { key: "law", label: "Signed into Law", desc: "President signs; becomes public law" },
   ]
@@ -1337,6 +1342,11 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
         <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-muted-foreground">
           Appropriations lifecycle
         </h3>
+        {outcome && (
+          <p className="mb-4 inline-block rounded bg-destructive/10 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-destructive">
+            {outcome.label}
+          </p>
+        )}
         <ol className="relative space-y-0 border-l border-border/60 pl-6">
           {LIFECYCLE_STAGES.map((stage, i) => {
             const done = i <= currentIdx

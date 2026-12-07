@@ -50,7 +50,7 @@ export type Bill = {
   sponsor: string
   introduced: string
   status: string
-  stage: import("@/lib/stages").BillStage
+  stage: import("@/lib/stages").StageValue
   summary: string
   relatedBillId?: string
   previousYearBillId?: string

@@ -1,5 +1,5 @@
 import { Check } from "lucide-react"
-import { STAGES, stageIndex, type BillStage } from "@/lib/stages"
+import { STAGES, ladderPosition } from "@/lib/stages"
 import { cn } from "@/lib/utils"
 
 export function BillProgress({
@@ -7,13 +7,15 @@ export function BillProgress({
   size = "md",
   showLabels = true,
 }: {
-  stage: BillStage
+  stage: string
   size?: "sm" | "md"
   showLabels?: boolean
 }) {
-  const currentIdx = stageIndex(stage)
+  const { index, outcome } = ladderPosition(stage)
+  // An outcome (failed, vetoed) is not a rung: no marker is current or done.
+  const currentIdx = outcome ? -1 : index
   const total = STAGES.length
-  const fillPct = total === 1 ? 0 : (currentIdx / (total - 1)) * 100
+  const fillPct = total === 1 || currentIdx < 0 ? 0 : (currentIdx / (total - 1)) * 100
   const isLaw = stage === "law"
 
   const dot        = size === "sm" ? "h-2.5 w-2.5" : "h-3 w-3"
@@ -21,12 +23,18 @@ export function BillProgress({
   const dotCurrent = size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"
 
   return (
-    <div className="w-full" aria-label={`Progress: ${STAGES[currentIdx]?.label}`}>
+    <div className="w-full" aria-label={`Progress: ${outcome?.label ?? STAGES[index]?.label}`}>
+      {outcome && (
+        <span className="mb-1 inline-block rounded bg-destructive/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-destructive">
+          {outcome.label}
+        </span>
+      )}
       <div className="relative">
         {/* Track */}
         <div className={cn("absolute left-0 right-0 top-1/2 -translate-y-1/2 rounded-full bg-border", size === "sm" ? "h-1" : "h-1.5")} />
         {/* Fill */}
         <div
+          data-testid="progress-fill"
           className={cn(
             "absolute left-0 top-1/2 -translate-y-1/2 rounded-full transition-all",
             isLaw ? "bg-success" : "bg-gold",
