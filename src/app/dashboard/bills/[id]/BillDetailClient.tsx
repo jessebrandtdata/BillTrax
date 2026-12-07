@@ -21,7 +21,7 @@ import { diffWords } from "@/lib/diff"
 import { formatDate } from "@/lib/utils"
 import { SectionDiffEmbed } from "./SectionDiffEmbed"
 import type { Bill, BillVersion, TopicTag, PressRelease, SectionClassification } from "@/types"
-import { STAGES, ladderFor, outcomeOf, rungLabel, type BillStage } from "@/lib/stages"
+import { STAGES, outcomeOf, type BillStage } from "@/lib/stages"
 import { VERSION_KIND_WARNINGS } from "@/lib/version-kind"
 import { pairTypeFor } from "@/lib/pair-type"
 
@@ -1293,13 +1293,11 @@ export function BillDetailClient({
 }
 
 function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[] }) {
-  // The steps this kind of measure can take (a simple resolution ends in its own
-  // chamber). A failed or vetoed bill is done up to the furthest step it reached,
-  // and the step its outcome stopped is marked.
-  const ladder = ladderFor(bill.billType)
+  // A failed or vetoed bill is done up to the furthest step it reached, and the
+  // step its outcome stopped is marked.
   const outcome = outcomeOf(bill.billType, bill.stage, bill.stageReached)
   const rank = (stage: string) => STAGES.findIndex((s) => s.key === stage)
-  const currentIdx = Math.min(Math.max(rank(outcome ? outcome.reached : bill.stage), 0), ladder.length - 1)
+  const currentIdx = Math.max(rank(outcome ? outcome.reached : bill.stage), 0)
   const stoppedIdx = outcome ? rank(outcome.stoppedAt) : -1
 
   // Map stage keys to version labels that match by name heuristic
@@ -1328,11 +1326,7 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
     presented: "Enrolled bill presented to the President",
     law: "President signs; becomes public law",
   }
-  const LIFECYCLE_STAGES = ladder.map((key) => ({
-    key,
-    label: rungLabel(key, bill.billType),
-    desc: STEP_DESCRIPTIONS[key],
-  }))
+  const LIFECYCLE_STAGES = STAGES.map(({ key, label }) => ({ key, label, desc: STEP_DESCRIPTIONS[key] }))
 
   // Phase O.3 — build govinfo and congress.gov PL links
   const plLinks = bill.publicLawNumber

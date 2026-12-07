@@ -8,40 +8,28 @@ function fillWidth(container: HTMLElement): string {
   return fill.style.width
 }
 
-function markers(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>("[data-milestone]"))
+function states(container: HTMLElement): (string | undefined)[] {
+  return Array.from(container.querySelectorAll<HTMLElement>("[data-step]")).map((m) => m.dataset.state)
 }
 
 describe("BillProgress", () => {
-  it("names the milestones by chamber", () => {
-    render(<BillProgress billType="S" stage="introduced" />)
-    expect(screen.getByText("Passed Senate")).toBeInTheDocument()
-    expect(screen.getByText("Passed House")).toBeInTheDocument()
-    expect(screen.getByText("Became Law")).toBeInTheDocument()
+  it("draws the warehouse's ten steps", () => {
+    const { container } = render(<BillProgress billType="HR" stage="calendared" />)
+    expect(states(container)).toEqual(["done", "done", "current", "todo", "todo", "todo", "todo", "todo", "todo", "todo"])
+    expect(fillWidth(container)).toBe(`${(2 / 9) * 100}%`)
   })
 
-  it("draws a simple resolution with three milestones", () => {
-    const { container } = render(<BillProgress billType="HRES" stage="committee" />)
-    expect(markers(container)).toHaveLength(3)
-  })
-
-  it("captions where a bill stands between milestones", () => {
-    const { container } = render(<BillProgress billType="HR" stage="other_chamber" />)
-    expect(screen.getByText("In the Senate")).toBeInTheDocument()
-    expect(fillWidth(container)).toBe("40%")
-  })
-
-  it("fills a failed bill to where it got and marks the vote that failed", () => {
-    const { container } = render(<BillProgress billType="HJRES" stage="failed" stageReached="calendared" />)
+  it("fills a failed bill up to the vote that failed and marks it", () => {
+    const { container } = render(<BillProgress billType="HJRES" stage="failed" stageReached="committee" />)
     expect(screen.getByText("Failed in the House")).toBeInTheDocument()
-    expect(fillWidth(container)).toBe("20%")
-    const states = markers(container).map((m) => m.dataset.state)
-    expect(states).toEqual(["done", "done", "stopped", "todo", "todo", "todo"])
+    expect(states(container)).toEqual(["done", "done", "todo", "stopped", "todo", "todo", "todo", "todo", "todo", "todo"])
+    expect(fillWidth(container)).toBe(`${(3 / 9) * 100}%`)
   })
 
-  it("fills a vetoed bill through the President", () => {
+  it("fills a vetoed bill to law and marks it", () => {
     const { container } = render(<BillProgress billType="HR" stage="vetoed" stageReached="presented" />)
-    expect(markers(container).map((m) => m.dataset.state)).toEqual(["done", "done", "done", "done", "done", "stopped"])
+    expect(states(container).at(-1)).toBe("stopped")
+    expect(fillWidth(container)).toBe("100%")
   })
 
   it("draws an unknown stage at the start without throwing", () => {

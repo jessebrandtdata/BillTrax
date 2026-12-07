@@ -1,5 +1,5 @@
 import { Check, X } from "lucide-react"
-import { progressFor } from "@/lib/stages"
+import { STAGES, progressFor } from "@/lib/stages"
 import { cn } from "@/lib/utils"
 
 export function BillProgress({
@@ -16,10 +16,12 @@ export function BillProgress({
   size?: "sm" | "md"
   showLabels?: boolean
 }) {
-  const { milestones, current, caption, outcome } = progressFor(billType, stage, stageReached)
-  const total = milestones.length
-  const fillPct = total === 1 ? 0 : (current / (total - 1)) * 100
-  const isLaw = !outcome && milestones[current]?.key === "law"
+  const { current, caption, outcome } = progressFor(billType, stage, stageReached)
+  const total = STAGES.length
+  // A failed or vetoed bill fills up to the step its outcome stopped.
+  const fillTo = outcome ? outcome.at : current
+  const fillPct = total === 1 ? 0 : (fillTo / (total - 1)) * 100
+  const isLaw = stage === "law"
 
   const dot        = size === "sm" ? "h-2.5 w-2.5" : "h-3 w-3"
   const dotDone    = size === "sm" ? "h-3 w-3"     : "h-3.5 w-3.5"
@@ -32,15 +34,10 @@ export function BillProgress({
   }
 
   return (
-    <div className="w-full" aria-label={`Progress: ${caption ?? milestones[current].label}`} title={caption ?? undefined}>
-      {showLabels && caption && (
-        <span
-          className={cn(
-            "mb-1.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
-            // No /opacity modifiers: the theme's colours are plain var()s, which Tailwind 3 cannot fade.
-            outcome ? "border border-destructive text-destructive" : isLaw ? "border border-success text-success" : "bg-secondary text-foreground",
-          )}
-        >
+    <div className="w-full" aria-label={`Progress: ${caption ?? STAGES[current].label}`} title={caption ?? undefined}>
+      {outcome && showLabels && (
+        // No /opacity modifiers: the theme's colours are plain var()s, which Tailwind 3 cannot fade.
+        <span className="mb-1.5 inline-block rounded border border-destructive px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-destructive">
           {caption}
         </span>
       )}
@@ -59,10 +56,10 @@ export function BillProgress({
         />
         {/* Markers */}
         <ol className="relative flex items-center justify-between">
-          {milestones.map((m, i) => {
+          {STAGES.map((s, i) => {
             const state = stateOf(i)
             return (
-              <li key={m.key} data-milestone={m.key} data-state={state} className="relative z-10 flex flex-col items-center">
+              <li key={s.key} data-step={s.key} data-state={state} className="relative z-10 flex flex-col items-center">
                 <span
                   className={cn(
                     "flex items-center justify-center rounded-full border-2 transition-colors",
@@ -84,21 +81,22 @@ export function BillProgress({
       </div>
 
       {showLabels && (
-        <ol className="mt-2 flex items-start justify-between text-[10px] uppercase tracking-wider">
-          {milestones.map((m, i) => {
+        <ol className="mt-2 flex items-start justify-between text-[10px] uppercase leading-tight tracking-wider">
+          {STAGES.map((s, i) => {
             const state = stateOf(i)
             return (
               <li
-                key={m.key}
+                key={s.key}
                 className={cn(
-                  "flex-1 text-center",
+                  "flex-1 px-0.5 text-center",
                   state === "stopped" ? "font-semibold text-destructive"
                     : state === "current" ? "font-semibold text-foreground"
                     : state === "done" ? "text-muted-foreground"
                     : "text-muted-foreground opacity-60",
                 )}
               >
-                <span className="hidden sm:inline">{m.label}</span>
+                <span className="hidden lg:inline">{s.label}</span>
+                <span className="hidden sm:inline lg:hidden">{s.short}</span>
                 <span className="sm:hidden">{i + 1}</span>
               </li>
             )
