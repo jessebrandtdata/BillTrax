@@ -2,7 +2,7 @@ import { query, queryOne, execute } from "./db"
 import type { Bill, BillType, Amendment } from "@/types"
 import type { StageValue } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
-import { classifyVersionKind } from "@/lib/version-kind"
+import { classifyVersionKind, type VersionKind } from "@/lib/version-kind"
 
 export interface BillRow {
   id: string
@@ -573,6 +573,7 @@ export async function ingestCatalogBill(data: {
   /** Phase O — set when the bill became law */
   publicLawNumber?: string | null
   signedDate?: string | null
+  statutesAtLargeCite?: string | null
 }): Promise<string> {
   const id = crypto.randomUUID()
   const now = Date.now()
@@ -584,9 +585,9 @@ export async function ingestCatalogBill(data: {
         sponsor, introduced, status, stage, summary,
         money_bill_kind, fiscal_year, appropriations_subcommittee,
         classified_by, classified_at,
-        public_law_number, signed_date,
+        public_law_number, signed_date, statutes_at_large_cite,
         created_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON DUPLICATE KEY UPDATE
        title       = VALUES(title),
        short_title = VALUES(short_title),
@@ -600,7 +601,8 @@ export async function ingestCatalogBill(data: {
        classified_by               = COALESCE(VALUES(classified_by), classified_by),
        classified_at               = COALESCE(VALUES(classified_at), classified_at),
        public_law_number           = COALESCE(VALUES(public_law_number), public_law_number),
-       signed_date                 = COALESCE(VALUES(signed_date), signed_date)`,
+       signed_date                 = COALESCE(VALUES(signed_date), signed_date),
+       statutes_at_large_cite      = COALESCE(VALUES(statutes_at_large_cite), statutes_at_large_cite)`,
     [
       id,
       data.number,
@@ -621,6 +623,7 @@ export async function ingestCatalogBill(data: {
       classifyTs,
       data.publicLawNumber ?? null,
       data.signedDate ?? null,
+      data.statutesAtLargeCite ?? null,
       now,
     ]
   )
@@ -644,9 +647,11 @@ export async function addVersionToCatalogBill(data: {
   cleanupApplied?: import("@/lib/pdf-normalize").PdfCleanupRecord | null
   uploadedByUserId?: string | null
   alignedToCongressBillId?: string | null
+  /** Stored as given instead of classifying the text (the warehouse states it). */
+  kind?: VersionKind
 }): Promise<string> {
   const id = crypto.randomUUID()
-  const kind = classifyVersionKind({
+  const kind = data.kind ?? classifyVersionKind({
     version_code: data.versionCode,
     body_bytes: (data.text ?? "").length,
   })
