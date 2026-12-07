@@ -3,8 +3,8 @@
  * row, each version not already stored, and that version's sections. Re-running
  * on the same bill refreshes the bill row and adds nothing else.
  */
-import { addVersionToCatalogBill, ingestCatalogBill } from "./bills"
-import { queryOne, withTransaction } from "./db"
+import { addVersionToCatalogBill, ingestCatalogBill, versionCodeExists } from "./bills"
+import { withTransaction } from "./db"
 import { insertSectionsBatch } from "./section-parser"
 import { VERSION_KIND_LABELS, type VersionKind } from "./version-kind"
 import { govinfoDetailsUrl, toBillSections, toCatalogBill, versionText, type WarehouseBill } from "./warehouse-map"
@@ -25,11 +25,7 @@ export async function importWarehouseBill(b: WarehouseBill): Promise<ImportResul
   const result: ImportResult = { billId, versionsAdded: 0, versionsSkipped: 0, sectionsAdded: 0 }
 
   for (const v of b.versions) {
-    const existing = await queryOne<{ id: string }>(
-      "SELECT id FROM bill_versions WHERE bill_id = ? AND version_code = ? LIMIT 1",
-      [billId, v.versionCode]
-    )
-    if (existing) {
+    if (await versionCodeExists(billId, v.versionCode)) {
       result.versionsSkipped++
       continue
     }

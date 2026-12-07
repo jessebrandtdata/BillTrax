@@ -1009,3 +1009,12 @@ export async function listBillsForStageRefresh(
     congress !== undefined ? [WAREHOUSE_CLASSIFIER, congress] : [WAREHOUSE_CLASSIFIER]
   )
 }
+
+/** True when the bill already has a version with this code, from any source. */
+export async function versionCodeExists(billId: string, versionCode: string): Promise<boolean> {
+  const row = await queryOne<{ id: string }>(
+    "SELECT id FROM bill_versions WHERE bill_id = ? AND version_code = ? LIMIT 1",
+    [billId, versionCode]
+  )
+  return row !== null
+}
