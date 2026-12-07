@@ -119,4 +119,19 @@ describe("importWarehouseBill", () => {
     const row = await queryOne<{ stage: string }>("SELECT stage FROM bills WHERE id = ?", [result.billId])
     expect(row?.stage).toBe("passed_chamber")
   })
+
+  it("leaves no version row behind when the version's sections fail to insert", async () => {
+    const b = bill("calendared")
+    b.billNumber = "8"
+    b.billId = `${TEST_CONGRESS}-hr-8`
+    // match_path is VARCHAR(1000): an over-long path makes the section insert fail.
+    b.versions[1].sections[2] = { ...section("b", 3), matchPath: ["x".repeat(1100)] }
+
+    await expect(importWarehouseBill(b)).rejects.toThrow()
+
+    const row = await queryOne<{ id: string }>(
+      "SELECT id FROM bills WHERE congress = ? AND bill_type = 'HR' AND number = '8'", [TEST_CONGRESS]
+    )
+    expect(await counts(row!.id)).toEqual({ versions: 1, sections: 3 })
+  })
 })

@@ -4,7 +4,7 @@
  * on the same bill refreshes the bill row and adds nothing else.
  */
 import { addVersionToCatalogBill, ingestCatalogBill } from "./bills"
-import { queryOne } from "./db"
+import { queryOne, withTransaction } from "./db"
 import { insertSectionsBatch } from "./section-parser"
 import { VERSION_KIND_LABELS, type VersionKind } from "./version-kind"
 import { govinfoDetailsUrl, toBillSections, toCatalogBill, versionText, type WarehouseBill } from "./warehouse-map"
@@ -33,19 +33,23 @@ export async function importWarehouseBill(b: WarehouseBill): Promise<ImportResul
       result.versionsSkipped++
       continue
     }
-    const versionId = await addVersionToCatalogBill({
-      billId,
-      versionCode: v.versionCode,
-      label: v.label,
-      date: v.versionDate,
-      text: versionText(v.sections),
-      xml: null,
-      source: "govinfo",
-      congressUrl: v.packageId ? govinfoDetailsUrl(v.packageId) : null,
-      kind: knownKind(v.kind),
+    // One transaction per version, so a run that stops part-way never leaves a
+    // version without its sections (a re-run would skip it for good).
+    result.sectionsAdded += await withTransaction(async (conn) => {
+      const versionId = await addVersionToCatalogBill({
+        billId,
+        versionCode: v.versionCode,
+        label: v.label,
+        date: v.versionDate,
+        text: versionText(v.sections),
+        xml: null,
+        source: "govinfo",
+        congressUrl: v.packageId ? govinfoDetailsUrl(v.packageId) : null,
+        kind: knownKind(v.kind),
+      }, conn)
+      return insertSectionsBatch(versionId, toBillSections(v.sections), conn)
     })
     result.versionsAdded++
-    result.sectionsAdded += await insertSectionsBatch(versionId, toBillSections(v.sections))
   }
   return result
 }

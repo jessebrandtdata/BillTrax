@@ -1,4 +1,5 @@
-import { query, queryOne, execute } from "./db"
+import { query, queryOne, execute, pool } from "./db"
+import type { Pool, PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise"
 import type { Bill, BillType, Amendment } from "@/types"
 import type { StageValue } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
@@ -650,13 +651,13 @@ export async function addVersionToCatalogBill(data: {
   alignedToCongressBillId?: string | null
   /** Stored as given instead of classifying the text (the warehouse states it). */
   kind?: VersionKind
-}): Promise<string> {
+}, conn: Pool | PoolConnection = pool): Promise<string> {
   const id = crypto.randomUUID()
   const kind = data.kind ?? classifyVersionKind({
     version_code: data.versionCode,
     body_bytes: (data.text ?? "").length,
   })
-  const result = await execute(
+  const [result] = await conn.execute<ResultSetHeader>(
     `INSERT IGNORE INTO bill_versions
        (id, bill_id, label, version_code, date, text, xml, source, is_base, congress_url, created_at, kind, cleanup_applied, uploaded_by_user_id, aligned_to_congress_bill_id)
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -681,11 +682,11 @@ export async function addVersionToCatalogBill(data: {
 
   if (result.affectedRows === 0) {
     // Row already existed — use existing ID
-    const row = await queryOne<{ id: string }>(
+    const [rows] = await conn.execute<RowDataPacket[]>(
       "SELECT id FROM bill_versions WHERE bill_id = ? AND version_code = ?",
       [data.billId, data.versionCode]
     )
-    return row!.id
+    return rows[0].id as string
   }
   return id
 }
