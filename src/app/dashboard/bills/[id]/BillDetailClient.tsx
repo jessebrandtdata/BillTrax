@@ -1319,7 +1319,7 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
     committee: "Subcommittee markup and full committee vote",
     calendared: "Placed on its own chamber's calendar, awaiting floor time",
     passed_chamber: "Floor vote in originating chamber",
-    other_chamber: "Referred to and acted on by second chamber",
+    other_chamber: "Passed its own chamber and sent to the other",
     passed_both: "Both chambers passed it, not yet in one text",
     conference: "Bicameral negotiation to reconcile differences",
     cleared: "Both chambers agreed to one text",
