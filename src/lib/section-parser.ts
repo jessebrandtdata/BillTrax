@@ -14,7 +14,8 @@
 
 import { parseBillXml, normalizeBodyText, type BillSection } from "./bill-tree"
 export type { BillSection } from "./bill-tree"
-import { query, execute } from "./db"
+import { query, execute, withTransaction } from "./db"
+import type { PoolConnection } from "mysql2/promise"
 import { extractSectionsWithDeltaTrack } from "./python-diff"
 
 interface VersionRow {
@@ -96,4 +97,52 @@ export async function getOrExtractSections(versionId: string): Promise<BillSecti
   const sections = await extractSectionsForVersion(versionId)
   await persistSections(versionId, sections)
   return sections
+}
+
+/** Rows per multi-row INSERT in insertSectionsBatch. */
+const SECTION_INSERT_CHUNK = 500
+
+/**
+ * Insert a version's sections in order, in chunks of SECTION_INSERT_CHUNK rows,
+ * inside one transaction. `seq` is the array index. Existing rows for the
+ * version are left alone. Returns the number of rows inserted.
+ */
+export async function insertSectionsBatch(
+  versionId: string,
+  sections: BillSection[],
+  /** Inside the caller's transaction when given; otherwise in a transaction of its own. */
+  conn?: PoolConnection
+): Promise<number> {
+  if (sections.length === 0) return 0
+  const now = Date.now()
+  const insertAll = async (conn: PoolConnection) => {
+    let inserted = 0
+    for (let start = 0; start < sections.length; start += SECTION_INSERT_CHUNK) {
+      const chunk = sections.slice(start, start + SECTION_INSERT_CHUNK)
+      const params: unknown[] = []
+      chunk.forEach((s, i) => {
+        params.push(
+          crypto.randomUUID(),
+          versionId,
+          s.matchPath.join(" > "),
+          s.displayPath.join(" > "),
+          s.heading,
+          s.body,
+          start + i,
+          now,
+        )
+      })
+      const placeholders = chunk.map(() => "(?,?,?,?,?,?,?,?)").join(",")
+      // query() (text protocol) rather than execute(): a prepared statement caps placeholders at 65,535.
+      const [result] = await conn.query(
+        `INSERT INTO bill_sections
+           (id, version_id, match_path, display_path, heading, body, seq, created_at)
+         VALUES ${placeholders}`,
+        params
+      )
+      inserted += (result as { affectedRows: number }).affectedRows
+    }
+    return inserted
+  }
+  return conn ? insertAll(conn) : withTransaction(insertAll)
 }

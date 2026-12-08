@@ -5,6 +5,7 @@ import {
   addVersionToCatalogBill,
   subscribeUserToBill,
   getCatalogBillById,
+  versionCodeExists,
 } from "@/lib/bills"
 import { fetchBillVersions, fetchBillMetadata, downloadVersionText, downloadVersionXml, inferChamber } from "@/lib/congress-api"
 import { ensureDb } from "@/lib/db"
@@ -58,8 +59,10 @@ export async function POST(request: Request) {
       status: metadata.status,
     })
 
-    // Ingest selected versions
+    // Ingest selected versions, skipping any the bill already has from another
+    // source (the unique key includes source, so INSERT IGNORE would not).
     for (const version of selected) {
+      if (await versionCodeExists(billId, version.typeSlug)) continue
       const [xml, text] = await Promise.all([
         downloadVersionXml(version),
         downloadVersionText(version),

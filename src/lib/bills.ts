@@ -1,8 +1,10 @@
-import { query, queryOne, execute } from "./db"
+import { query, queryOne, execute, pool } from "./db"
+import type { Pool, PoolConnection, ResultSetHeader, RowDataPacket } from "mysql2/promise"
 import type { Bill, BillType, Amendment } from "@/types"
-import type { BillStage } from "@/lib/stages"
+import type { StageValue } from "@/lib/stages"
 import type { MoneyBillKind } from "@/lib/money-bills"
-import { classifyVersionKind } from "@/lib/version-kind"
+import { classifyVersionKind, type VersionKind } from "@/lib/version-kind"
+import { WAREHOUSE_SOURCE } from "@/lib/warehouse-map"
 
 export interface BillRow {
   id: string
@@ -23,6 +25,10 @@ export interface BillRow {
   fiscal_year: string | null
   appropriations_subcommittee: string | null
   classified_by: string | null
+  /** 'spicygov' for a bill the warehouse import wrote (migration 024) */
+  source: string | null
+  /** For a failed or vetoed bill, the furthest stage it reached (migration 024) */
+  stage_reached: string | null
   created_at: number
   // Phase O — Public Law metadata (migration 022)
   public_law_number: string | null
@@ -99,7 +105,8 @@ function rowsToBill(row: BillRow, versions: VersionRow[]): Bill {
     sponsor: row.sponsor ?? "Unknown",
     introduced: row.introduced ?? today,
     status: row.status,
-    stage: row.stage as BillStage,
+    stage: row.stage as StageValue,
+    stageReached: row.stage_reached ?? undefined,
     summary: row.summary ?? "",
     relatedBillId: row.related_bill_id ?? undefined,
     previousYearBillId: row.prev_year_bill_id ?? undefined,
@@ -198,6 +205,7 @@ export interface MoneyBillSummaryRow {
   chamber: string
   bill_type: string
   stage: string
+  stage_reached: string | null
   status: string
   money_bill_kind: MoneyBillKind
   fiscal_year: string | null
@@ -210,7 +218,7 @@ export async function getMoneyBills(filter?: {
   fiscalYear?: string
 }): Promise<Record<MoneyBillKind, MoneyBillSummaryRow[]>> {
   let sql = `
-    SELECT id, number, title, congress, chamber, bill_type, stage, status,
+    SELECT id, number, title, congress, chamber, bill_type, stage, stage_reached, status,
            money_bill_kind, fiscal_year, appropriations_subcommittee, introduced
     FROM bills
     WHERE money_bill_kind IS NOT NULL
@@ -274,7 +282,7 @@ export async function getAppropriationsGrid(filter?: {
   fiscalYear?: string
 }): Promise<SubcommitteeRow[]> {
   let sql = `
-    SELECT id, number, title, congress, chamber, bill_type, stage, status,
+    SELECT id, number, title, congress, chamber, bill_type, stage, stage_reached, status,
            money_bill_kind, fiscal_year, appropriations_subcommittee, introduced
     FROM bills
     WHERE money_bill_kind = 'regular_appropriations'
@@ -570,9 +578,14 @@ export async function ingestCatalogBill(data: {
   fiscalYear?: string | null
   appropriationsSubcommittee?: string | null
   classifiedBy?: string | null
+  /** 'spicygov' when the warehouse import writes the bill */
+  source?: string | null
+  /** For a failed or vetoed bill, the furthest stage it reached */
+  stageReached?: string | null
   /** Phase O — set when the bill became law */
   publicLawNumber?: string | null
   signedDate?: string | null
+  statutesAtLargeCite?: string | null
 }): Promise<string> {
   const id = crypto.randomUUID()
   const now = Date.now()
@@ -583,24 +596,30 @@ export async function ingestCatalogBill(data: {
        (id, number, title, short_title, congress, chamber, bill_type,
         sponsor, introduced, status, stage, summary,
         money_bill_kind, fiscal_year, appropriations_subcommittee,
-        classified_by, classified_at,
-        public_law_number, signed_date,
+        classified_by, classified_at, source, stage_reached,
+        public_law_number, signed_date, statutes_at_large_cite,
         created_at)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+     VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
      ON DUPLICATE KEY UPDATE
        title       = VALUES(title),
        short_title = VALUES(short_title),
        sponsor     = COALESCE(VALUES(sponsor), sponsor),
        introduced  = COALESCE(VALUES(introduced), introduced),
        status      = VALUES(status),
-       stage       = VALUES(stage),
+       -- A bill the warehouse import wrote keeps the warehouse's stage until the
+       -- next import; other sources only guess the stage. (MySQL applies these
+       -- assignments left to right, so both read the row's source before its update.)
+       stage         = IF(source <=> ? AND NOT (VALUES(source) <=> ?), stage, VALUES(stage)),
+       stage_reached = IF(source <=> ? AND NOT (VALUES(source) <=> ?), stage_reached, VALUES(stage_reached)),
        money_bill_kind             = COALESCE(VALUES(money_bill_kind), money_bill_kind),
        fiscal_year                 = COALESCE(VALUES(fiscal_year), fiscal_year),
        appropriations_subcommittee = COALESCE(VALUES(appropriations_subcommittee), appropriations_subcommittee),
        classified_by               = COALESCE(VALUES(classified_by), classified_by),
        classified_at               = COALESCE(VALUES(classified_at), classified_at),
+       source                      = COALESCE(VALUES(source), source),
        public_law_number           = COALESCE(VALUES(public_law_number), public_law_number),
-       signed_date                 = COALESCE(VALUES(signed_date), signed_date)`,
+       signed_date                 = COALESCE(VALUES(signed_date), signed_date),
+       statutes_at_large_cite      = COALESCE(VALUES(statutes_at_large_cite), statutes_at_large_cite)`,
     [
       id,
       data.number,
@@ -619,9 +638,16 @@ export async function ingestCatalogBill(data: {
       data.appropriationsSubcommittee ?? null,
       data.classifiedBy ?? null,
       classifyTs,
+      data.source ?? null,
+      data.stageReached ?? null,
       data.publicLawNumber ?? null,
       data.signedDate ?? null,
+      data.statutesAtLargeCite ?? null,
       now,
+      WAREHOUSE_SOURCE,
+      WAREHOUSE_SOURCE,
+      WAREHOUSE_SOURCE,
+      WAREHOUSE_SOURCE,
     ]
   )
 
@@ -644,13 +670,15 @@ export async function addVersionToCatalogBill(data: {
   cleanupApplied?: import("@/lib/pdf-normalize").PdfCleanupRecord | null
   uploadedByUserId?: string | null
   alignedToCongressBillId?: string | null
-}): Promise<string> {
+  /** Stored as given instead of classifying the text (the warehouse states it). */
+  kind?: VersionKind
+}, conn: Pool | PoolConnection = pool): Promise<string> {
   const id = crypto.randomUUID()
-  const kind = classifyVersionKind({
+  const kind = data.kind ?? classifyVersionKind({
     version_code: data.versionCode,
     body_bytes: (data.text ?? "").length,
   })
-  const result = await execute(
+  const [result] = await conn.execute<ResultSetHeader>(
     `INSERT IGNORE INTO bill_versions
        (id, bill_id, label, version_code, date, text, xml, source, is_base, congress_url, created_at, kind, cleanup_applied, uploaded_by_user_id, aligned_to_congress_bill_id)
      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -675,11 +703,11 @@ export async function addVersionToCatalogBill(data: {
 
   if (result.affectedRows === 0) {
     // Row already existed — use existing ID
-    const row = await queryOne<{ id: string }>(
+    const [rows] = await conn.execute<RowDataPacket[]>(
       "SELECT id FROM bill_versions WHERE bill_id = ? AND version_code = ?",
       [data.billId, data.versionCode]
     )
-    return row!.id
+    return rows[0].id as string
   }
   return id
 }
@@ -965,4 +993,44 @@ export async function setRelatedBill(billId: string, relatedBillId: string): Pro
 
 export async function setPrevYearBill(billId: string, prevYearBillId: string): Promise<void> {
   await execute("UPDATE bills SET prev_year_bill_id = ? WHERE id = ?", [prevYearBillId, billId])
+}
+
+/**
+ * Versions whose sections can be parsed again from their own text. Versions the
+ * warehouse import wrote (govinfo, no XML) are left out: their sections came
+ * from the warehouse and re-parsing the plain text would replace them.
+ */
+export async function listReextractableVersionIds(): Promise<string[]> {
+  const rows = await query<{ id: string }>(
+    `SELECT id FROM bill_versions
+      WHERE NOT (source = 'govinfo' AND (xml IS NULL OR TRIM(xml) = ''))
+      ORDER BY created_at ASC`
+  )
+  return rows.map((r) => r.id)
+}
+
+/**
+ * Bills whose stage scripts refresh from Congress.gov, optionally one Congress.
+ * Bills the warehouse import wrote are left out: their stage comes from
+ * the warehouse, and the next import refreshes it.
+ */
+export async function listBillsForStageRefresh(
+  congress?: number
+): Promise<{ id: string; congress: number; bill_type: string; number: string; stage: string }[]> {
+  const where = congress !== undefined ? "AND congress = ?" : ""
+  return query(
+    `SELECT id, congress, bill_type, number, stage FROM bills
+      WHERE NOT (source <=> ?) ${where}
+      ORDER BY created_at ASC`,
+    congress !== undefined ? [WAREHOUSE_SOURCE, congress] : [WAREHOUSE_SOURCE]
+  )
+}
+
+/** True when the bill already has a version with this code, from any source. */
+export async function versionCodeExists(billId: string, versionCode: string): Promise<boolean> {
+  const row = await queryOne<{ id: string }>(
+    "SELECT id FROM bill_versions WHERE bill_id = ? AND version_code = ? LIMIT 1",
+    [billId, versionCode]
+  )
+  return row !== null
 }

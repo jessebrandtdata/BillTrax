@@ -9,6 +9,7 @@
  */
 
 import { ensureDb, pool, query, execute } from "@/lib/db"
+import { isWarehouseBill } from "@/lib/warehouse-map"
 import { pollBillForNewVersions } from "@/lib/poll"
 import { queueVersionAlerts } from "@/lib/notifications"
 import { fetchBillMetadata, inferStageFromAction } from "@/lib/congress-api"
@@ -35,9 +36,9 @@ async function main() {
 
   await ensureDb()
 
-  type BillRef = { id: string; number: string; bill_type: string; stage: string }
+  type BillRef = { id: string; number: string; bill_type: string; stage: string; source: string | null }
   let bills = await query<BillRef>(
-    "SELECT id, number, bill_type, stage FROM bills WHERE congress = ? ORDER BY created_at ASC",
+    "SELECT id, number, bill_type, stage, source FROM bills WHERE congress = ? ORDER BY created_at ASC",
     [congress]
   )
 
@@ -65,7 +66,8 @@ async function main() {
       }
 
       // Refresh stage by re-fetching metadata; emit stage_changed if it moved.
-      try {
+      // A warehouse bill's stage comes from the warehouse; the next import refreshes it.
+      if (!isWarehouseBill(bill.source)) try {
         const metadata = await fetchBillMetadata(congress, bill.bill_type, bill.number)
         const newStage = inferStageFromAction(metadata.status)
         if (newStage !== bill.stage) {

@@ -13,7 +13,7 @@ import { getNotesForUser } from "@/lib/notes"
 import { getInterestAreasForUser } from "@/lib/interest-areas"
 import { getActivityFeed, getTopicAlerts } from "@/lib/activity"
 import { formatDate } from "@/lib/mock-data"
-import { STAGES } from "@/lib/stages"
+import { progressFor } from "@/lib/stages"
 import { InterestAreaPanel } from "./InterestAreaPanel"
 import type { Bill } from "@/types"
 
@@ -209,7 +209,8 @@ function SectionHeading({
 }
 
 function BillCard({ bill }: { bill: Bill }) {
-  const stageLabel = STAGES.find((s) => s.key === bill.stage)?.label ?? bill.status
+  // A stage the bar does not know has no caption; show the latest action then.
+  const stageText = progressFor(bill.billType, bill.stage, bill.stageReached).caption ?? bill.status
   return (
     <Link
       href={`/dashboard/bills/${bill.id}`}
@@ -230,7 +231,7 @@ function BillCard({ bill }: { bill: Bill }) {
                   : "border-border"
               }`}
             >
-              {stageLabel}
+              {stageText}
             </Badge>
             {bill.versions.length > 1 && (
               <Badge className="border-transparent bg-gold/20 text-[10px] uppercase tracking-wider text-gold-foreground hover:bg-gold/20">
@@ -249,7 +250,7 @@ function BillCard({ bill }: { bill: Bill }) {
         <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
       </div>
       <div className="mt-5">
-        <BillProgress stage={bill.stage} />
+        <BillProgress billType={bill.billType} stage={bill.stage} stageReached={bill.stageReached} />
       </div>
     </Link>
   )

@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { BillProgress } from "@/components/bill-progress"
-import type { BillStage } from "@/lib/stages"
 import type { SubcommitteeRow } from "@/lib/bills"
 
 export function AppropriationsGrid({ rows }: { rows: SubcommitteeRow[] }) {
@@ -30,7 +29,7 @@ export function AppropriationsGrid({ rows }: { rows: SubcommitteeRow[] }) {
 function ChamberCell({
   bill,
 }: {
-  bill: { id: string; number: string; bill_type: string; stage: string } | null
+  bill: { id: string; number: string; bill_type: string; stage: string; stage_reached?: string | null } | null
 }) {
   if (!bill) {
     return (
@@ -44,7 +43,7 @@ function ChamberCell({
     <Link href={`/bills/${bill.id}`} className="group block hover:opacity-90">
       <div className="font-mono text-xs font-medium text-foreground group-hover:text-gold">{displayNum}</div>
       <div className="mt-1.5">
-        <BillProgress stage={bill.stage as BillStage} size="sm" showLabels={false} />
+        <BillProgress billType={bill.bill_type} stage={bill.stage} stageReached={bill.stage_reached} size="sm" showLabels={false} />
       </div>
     </Link>
   )

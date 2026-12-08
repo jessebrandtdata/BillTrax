@@ -21,7 +21,7 @@ import { diffWords } from "@/lib/diff"
 import { formatDate } from "@/lib/utils"
 import { SectionDiffEmbed } from "./SectionDiffEmbed"
 import type { Bill, BillVersion, TopicTag, PressRelease, SectionClassification } from "@/types"
-import { stageIndex } from "@/lib/stages"
+import { STAGES, outcomeOf, type BillStage } from "@/lib/stages"
 import { VERSION_KIND_WARNINGS } from "@/lib/version-kind"
 import { pairTypeFor } from "@/lib/pair-type"
 
@@ -669,7 +669,7 @@ export function BillDetailClient({
             </h2>
             <span className="text-xs text-muted-foreground">From introduction to law</span>
           </div>
-          <BillProgress stage={bill.stage} />
+          <BillProgress billType={bill.billType} stage={bill.stage} stageReached={bill.stageReached} />
         </section>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_300px]">
@@ -1293,7 +1293,12 @@ export function BillDetailClient({
 }
 
 function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[] }) {
-  const currentIdx = stageIndex(bill.stage)
+  // A failed or vetoed bill is done up to the furthest step it reached, and the
+  // step its outcome stopped is marked.
+  const outcome = outcomeOf(bill.billType, bill.stage, bill.stageReached)
+  const rank = (stage: string) => STAGES.findIndex((s) => s.key === stage)
+  const currentIdx = Math.max(rank(outcome ? outcome.reached : bill.stage), 0)
+  const stoppedIdx = outcome ? rank(outcome.stoppedAt) : -1
 
   // Map stage keys to version labels that match by name heuristic
   const stageVersions: Record<string, BillVersion | undefined> = {}
@@ -1309,15 +1314,19 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
     else if (lower.includes("public law") || lower.includes("signed")) stageVersions["law"] = v
   }
 
-  const LIFECYCLE_STAGES = [
-    { key: "introduced", label: "Introduced", desc: "Bill filed and referred to committee" },
-    { key: "committee", label: "In Committee", desc: "Subcommittee markup and full committee vote" },
-    { key: "passed_chamber", label: "Passed Chamber", desc: "Floor vote in originating chamber" },
-    { key: "other_chamber", label: "Other Chamber", desc: "Referred to and acted on by second chamber" },
-    { key: "conference", label: "Conference", desc: "Bicameral negotiation to reconcile differences" },
-    { key: "presented", label: "Presented", desc: "Enrolled bill presented to the President" },
-    { key: "law", label: "Signed into Law", desc: "President signs; becomes public law" },
-  ]
+  const STEP_DESCRIPTIONS: Record<BillStage, string> = {
+    introduced: "Bill filed, not yet referred to a committee",
+    committee: "Referred to a committee, which may mark it up and report it",
+    calendared: "Placed on its own chamber's calendar, awaiting floor time",
+    passed_chamber: "Floor vote in originating chamber",
+    other_chamber: "Passed its own chamber and sent to the other",
+    passed_both: "Both chambers passed it, not yet in one text",
+    conference: "Bicameral negotiation to reconcile differences",
+    cleared: "Both chambers agreed to one text",
+    presented: "Enrolled bill presented to the President",
+    law: "President signs; becomes public law",
+  }
+  const LIFECYCLE_STAGES = STAGES.map(({ key, label }) => ({ key, label, desc: STEP_DESCRIPTIONS[key] }))
 
   // Phase O.3 — build govinfo and congress.gov PL links
   const plLinks = bill.publicLawNumber
@@ -1339,18 +1348,26 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
         </h3>
         <ol className="relative space-y-0 border-l border-border/60 pl-6">
           {LIFECYCLE_STAGES.map((stage, i) => {
+            const stopped = i === stoppedIdx
             const done = i <= currentIdx
-            const active = i === currentIdx
+            const active = i === currentIdx && !outcome
             const v = stageVersions[stage.key]
             return (
               <li key={stage.key} className="pb-6 last:pb-0">
                 <span
                   className={`absolute -left-2.5 flex h-5 w-5 items-center justify-center rounded-full border-2 ${
-                    done
+                    stopped
+                      ? "border-destructive bg-destructive text-destructive-foreground"
+                      : done
                       ? "border-primary bg-primary text-primary-foreground"
                       : "border-border bg-card"
                   }`}
                 >
+                  {stopped && (
+                    <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none">
+                      <path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+                    </svg>
+                  )}
                   {done && (
                     <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none">
                       <path d="M2 6l3 3 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -1358,8 +1375,11 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
                   )}
                 </span>
                 <div className={`ml-1 ${active ? "text-foreground" : done ? "text-foreground/70" : "text-muted-foreground"}`}>
-                  <p className={`text-sm font-semibold ${active ? "text-primary" : ""}`}>{stage.label}</p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{stage.desc}</p>
+                  {/* The stopped step reads as the outcome ("Vetoed"), not the step it never reached. */}
+                  <p className={`text-sm font-semibold ${stopped ? "text-destructive" : active ? "text-primary" : ""}`}>
+                    {stopped && outcome ? outcome.label : stage.label}
+                  </p>
+                  {!stopped && <p className="mt-0.5 text-xs text-muted-foreground">{stage.desc}</p>}
                   {v && (
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       Version: <span className="font-medium">{v.label}</span>
