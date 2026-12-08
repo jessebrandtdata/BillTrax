@@ -1315,8 +1315,8 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
   }
 
   const STEP_DESCRIPTIONS: Record<BillStage, string> = {
-    introduced: "Bill filed and referred to committee",
-    committee: "Subcommittee markup and full committee vote",
+    introduced: "Bill filed, not yet referred to a committee",
+    committee: "Referred to a committee, which may mark it up and report it",
     calendared: "Placed on its own chamber's calendar, awaiting floor time",
     passed_chamber: "Floor vote in originating chamber",
     other_chamber: "Passed its own chamber and sent to the other",
