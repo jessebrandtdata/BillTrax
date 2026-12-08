@@ -1375,11 +1375,11 @@ function LifecycleView({ bill, versions }: { bill: Bill; versions: BillVersion[]
                   )}
                 </span>
                 <div className={`ml-1 ${active ? "text-foreground" : done ? "text-foreground/70" : "text-muted-foreground"}`}>
-                  <p className={`text-sm font-semibold ${stopped ? "text-destructive" : active ? "text-primary" : ""}`}>{stage.label}</p>
-                  {stopped && outcome && (
-                    <p className="mt-0.5 text-xs font-semibold uppercase tracking-wider text-destructive">{outcome.label}</p>
-                  )}
-                  <p className="mt-0.5 text-xs text-muted-foreground">{stage.desc}</p>
+                  {/* The stopped step reads as the outcome ("Vetoed"), not the step it never reached. */}
+                  <p className={`text-sm font-semibold ${stopped ? "text-destructive" : active ? "text-primary" : ""}`}>
+                    {stopped && outcome ? outcome.label : stage.label}
+                  </p>
+                  {!stopped && <p className="mt-0.5 text-xs text-muted-foreground">{stage.desc}</p>}
                   {v && (
                     <p className="mt-1 text-[11px] text-muted-foreground">
                       Version: <span className="font-medium">{v.label}</span>

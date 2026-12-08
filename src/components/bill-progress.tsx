@@ -1,5 +1,5 @@
 import { Check, X } from "lucide-react"
-import { STAGES, progressFor } from "@/lib/stages"
+import { OUTCOME_STAGES, STAGES, progressFor } from "@/lib/stages"
 import { cn } from "@/lib/utils"
 
 export function BillProgress({
@@ -22,6 +22,8 @@ export function BillProgress({
   const fillTo = outcome ? outcome.at : current
   const fillPct = total === 1 ? 0 : (fillTo / (total - 1)) * 100
   const isLaw = stage === "law"
+  // The stopped step is labelled with the outcome ("Vetoed", "Failed in the House"), not the step's own name.
+  const outcomeShort = outcome ? OUTCOME_STAGES.find((o) => o.key === outcome.key)?.short : undefined
 
   const dot        = size === "sm" ? "h-2.5 w-2.5" : "h-3 w-3"
   const dotDone    = size === "sm" ? "h-3 w-3"     : "h-3.5 w-3.5"
@@ -35,12 +37,6 @@ export function BillProgress({
 
   return (
     <div className="w-full" aria-label={`Progress: ${caption ?? STAGES[current].label}`} title={caption ?? undefined}>
-      {outcome && showLabels && (
-        // No /opacity modifiers: the theme's colours are plain var()s, which Tailwind 3 cannot fade.
-        <span className="mb-1.5 inline-block rounded border border-destructive px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-destructive">
-          {caption}
-        </span>
-      )}
       <div className="relative">
         {/* Track */}
         <div className={cn("absolute left-0 right-0 top-1/2 -translate-y-1/2 rounded-full bg-border", size === "sm" ? "h-1" : "h-1.5")} />
@@ -84,9 +80,12 @@ export function BillProgress({
         <ol className="mt-2 flex items-start justify-between text-[10px] uppercase leading-tight tracking-wider">
           {STAGES.map((s, i) => {
             const state = stateOf(i)
+            const label = state === "stopped" && caption ? caption : s.label
+            const short = state === "stopped" && outcomeShort ? outcomeShort : s.short
             return (
               <li
                 key={s.key}
+                data-label={s.key}
                 className={cn(
                   "flex-1 px-0.5 text-center",
                   state === "stopped" ? "font-semibold text-destructive"
@@ -95,8 +94,8 @@ export function BillProgress({
                     : "text-muted-foreground opacity-60",
                 )}
               >
-                <span className="hidden lg:inline">{s.label}</span>
-                <span className="hidden sm:inline lg:hidden">{s.short}</span>
+                <span className="hidden lg:inline">{label}</span>
+                <span className="hidden sm:inline lg:hidden">{short}</span>
                 <span className="sm:hidden">{i + 1}</span>
               </li>
             )

@@ -37,7 +37,7 @@ export const STAGES: { key: BillStage; label: string; short: string }[] = [
 
 export const OUTCOME_STAGES: { key: OutcomeStage; label: string; short: string }[] = [
   { key: "failed", label: "Passage failed", short: "Failed" },
-  { key: "vetoed", label: "Vetoed",         short: "Veto"   },
+  { key: "vetoed", label: "Vetoed",         short: "Vetoed" },
 ]
 
 export function stageIndex(stage: BillStage): number {

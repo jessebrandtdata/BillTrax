@@ -21,7 +21,6 @@ describe("BillProgress", () => {
 
   it("fills a failed bill up to the vote that failed and marks it", () => {
     const { container } = render(<BillProgress billType="HJRES" stage="failed" stageReached="committee" />)
-    expect(screen.getByText("Failed in the House")).toBeInTheDocument()
     expect(states(container)).toEqual(["done", "done", "todo", "stopped", "todo", "todo", "todo", "todo", "todo", "todo"])
     expect(fillWidth(container)).toBe(`${(3 / 9) * 100}%`)
   })
@@ -30,6 +29,22 @@ describe("BillProgress", () => {
     const { container } = render(<BillProgress billType="HR" stage="vetoed" stageReached="presented" />)
     expect(states(container).at(-1)).toBe("stopped")
     expect(fillWidth(container)).toBe("100%")
+  })
+
+  it("labels the stopped step with the outcome, not the step's own name", () => {
+    const { container } = render(<BillProgress billType="HR" stage="vetoed" stageReached="presented" />)
+    const labels = Array.from(container.querySelectorAll<HTMLElement>("[data-label]"))
+    expect(labels.at(-1)?.textContent).toContain("Vetoed")
+    expect(labels.at(-1)?.textContent).not.toContain("Signed into law")
+    expect(labels[3].textContent).toContain("Passed chamber")
+    expect(screen.getAllByText("Vetoed").every((el) => el.closest("[data-label]"))).toBe(true)
+  })
+
+  it("labels a failed bill's stopped step with where it failed", () => {
+    const { container } = render(<BillProgress billType="HJRES" stage="failed" stageReached="committee" />)
+    const labels = Array.from(container.querySelectorAll<HTMLElement>("[data-label]"))
+    expect(labels[3].textContent).toContain("Failed in the House")
+    expect(labels[3].textContent).not.toContain("Passed chamber")
   })
 
   it("draws an unknown stage at the start without throwing", () => {
